@@ -1,0 +1,836 @@
+{
+  "_id": "6b11396d2975f68afc5d3cc1",
+  "Package": "consensusRegions",
+  "Type": "Package",
+  "Title": "Consensus Regions from Replicated ChIP-seq and ATAC-seq\nExperiments",
+  "Version": "1.1.1",
+  "Authors@R": "person(\"Sebastian\", \"Gregoricchio\",\nemail = \"s.gregoricchio@nki.nl\",\nrole = c(\"aut\", \"cre\"),\ncomment = c(ORCID = \"0000-0001-9209-5403\"))",
+  "Description": "Merges the evidence carried by replicated ChIP-seq,\nATAC-seq or CUT&RUN experiments into a single set of consensus\nregions. When several replicates agree on a position their\np-values are combined, so that a peak too weak to survive on\nits own can still be retained. Fisher, Stouffer, Lancaster and\nrank-product combinations are available; the weighted ones\naccept per-replicate weights taken from FRiP scores, library\nsizes, or the peak sets themselves when no alignment file is at\nhand. Input can be anything from a full narrowPeak to a bare\nBED3: scores are rank-transformed when p-values are missing,\nand a weighted k-of-n presence rule takes over when even the\nscore is absent. The threshold on the combined significance can\nbe calibrated against a permutation null rather than fixed a\npriori. Quality control plots and export to\nSummarizedExperiment are included. The approach follows MSPC\n(Jalili et al., 2015). It differs from consensus sets built on\noccupancy, such as the minOverlap rule of DiffBind, in that a\nregion is kept on the combined significance of the peaks that\noverlap it rather than on how many replicates called it, and\nfrom IDR, which ranks a pair of replicates by reproducibility,\nin that any number of replicates is reduced to one set of\nregions.",
+  "License": "GPL-3",
+  "Encoding": "UTF-8",
+  "biocViews": "ChIPSeq, ATACSeq, PeakDetection, Epigenetics, Sequencing,\nQualityControl, MultipleComparison, Software",
+  "URL": "https://github.com/sebastian-gregoricchio/consensusRegions",
+  "BugReports": "https://github.com/sebastian-gregoricchio/consensusRegions/issues",
+  "VignetteBuilder": "knitr",
+  "Config/testthat/edition": "3",
+  "Collate": "'consensusRegions-package.R' 'AllClasses.R' 'AllGenerics.R'\n'utils.R' 'combineEvidence.R' 'readPeakSets.R'\n'computeReplicateWeights.R' 'buildConsensus.R'\n'calibrateThreshold.R' 'runConsensus.R' 'recentrePeaks.R'\n'exportConsensus.R' 'asSummarizedExperiment.R'\n'methods-ConsensusRegions.R' 'plots.R'",
+  "Config/roxygen2/version": "8.1.0",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-02 17:47:20 UTC",
+  "RemoteUrl": "https://github.com/bioc/consensusRegions",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+  "NeedsCompilation": "no",
+  "Packaged": {
+    "Date": "2026-12-03 09:29:10 UTC",
+    "User": "root"
+  },
+  "Author": "Sebastian Gregoricchio [aut, cre] (ORCID:\n<https://orcid.org/0000-0001-9209-5403>)",
+  "Maintainer": "Sebastian Gregoricchio <s.gregoricchio@nki.nl>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "consensusRegions_1.1.1.tar.gz",
+  "_fileid": "https://r2.ropensci.org/ff5e6dbb2f41e63d6511a7bf7a879641094e6c4ebdd0045f8878487bd6959a57",
+  "_filesize": 444203,
+  "_sha256": "ff5e6dbb2f41e63d6511a7bf7a879641094e6c4ebdd0045f8878487bd6959a57",
+  "_expires": "2027-03-13T09:42:03.000Z",
+  "_created": "2026-12-03T09:29:10.000Z",
+  "_published": "2026-12-03T09:42:04.871Z",
+  "_upstream": "https://github.com/bioc/consensusRegions",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Sebastian Gregoricchio",
+    "email": "s.gregoricchio@nki.nl",
+    "login": "sebastian-gregoricchio",
+    "bluesky": "@sgregoricchio.bsky.social",
+    "linkedin": "in/sebastian-gregoricchio-ph-d-476269127",
+    "twitter": "@s_gregoricchio",
+    "description": "https://orcid.org/0000-0001-9209-5403",
+    "uuid": 52447016,
+    "orcid": "0000-0001-9209-5403"
+  },
+  "_jobs": [
+    {
+      "job": 144151805305,
+      "time": 153,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "NOTE",
+      "artifact": "15704513808"
+    },
+    {
+      "job": 144151805283,
+      "time": 450,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "15705590675"
+    },
+    {
+      "job": 144151805197,
+      "time": 401,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15705316128"
+    },
+    {
+      "job": 144151805875,
+      "time": 421,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "ERROR",
+      "artifact": "15704059619"
+    },
+    {
+      "job": 144151805220,
+      "time": 406,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15705575453"
+    },
+    {
+      "job": 144144872475,
+      "time": 723,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15703054290"
+    },
+    {
+      "job": 144151805095,
+      "time": 149,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "OK",
+      "artifact": "15704304791"
+    },
+    {
+      "job": 144151805332,
+      "time": 353,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "15705506362"
+    },
+    {
+      "job": 144151805287,
+      "time": 299,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "ERROR",
+      "artifact": "15705555960"
+    },
+    {
+      "job": 144151805323,
+      "time": 381,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15703968870"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 0,
+    "note": 4
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425",
+  "_commit": {
+    "id": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+    "author": "Sebastian Gregoricchio <sebastian.gregoricchio@gmail.com>",
+    "committer": "Sebastian Gregoricchio <sebastian.gregoricchio@gmail.com>",
+    "message": "bug fix in `calibrateThreshold()`\n\n## Bug fixes\n\n* `calibrateThreshold()` stopped with \"'threshold' must be a p-value in\n  (0, 1]\" on deeply sequenced data. Past about 308 on the -log10 scale the\n  calibrated p-value rounds to 0 in double precision, which the validity\n  check refused. The cut now stays on the -log10 scale from\n  `calibrateThreshold()` to `buildConsensus()` and is applied exactly.\n  In that case `calibrationThreshold()` returns 0 and\n  `calibrationThresholdNegLog10()` holds the value.\n* `buildConsensus()` refuses a `combinedThreshold` outside (0, 1]. A value\n  of 0 used to return an empty consensus without a word.\n\n## Changes\n\n* `analysisParameters()` also holds `combinedThresholdNegLog10`, and\n  `show()` prints the combined cut on both scales.\n* The vignette shows `calibrationThresholdNegLog10()` and explains why\n  the threshold can read 0.\n",
+    "time": 1796233640
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "R",
+      "version": ">= 4.5.0",
+      "role": "Depends"
+    },
+    {
+      "package": "GenomicRanges",
+      "version": ">= 1.56.0",
+      "role": "Depends"
+    },
+    {
+      "package": "BiocGenerics",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocParallel",
+      "role": "Imports"
+    },
+    {
+      "package": "dplyr",
+      "version": ">= 1.1.0",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomeInfoDb",
+      "role": "Imports"
+    },
+    {
+      "package": "ggplot2",
+      "role": "Imports"
+    },
+    {
+      "package": "grDevices",
+      "role": "Imports"
+    },
+    {
+      "package": "IRanges",
+      "role": "Imports"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "rlang",
+      "role": "Imports"
+    },
+    {
+      "package": "Rsamtools",
+      "role": "Imports"
+    },
+    {
+      "package": "rtracklayer",
+      "role": "Imports"
+    },
+    {
+      "package": "S4Vectors",
+      "role": "Imports"
+    },
+    {
+      "package": "stats",
+      "role": "Imports"
+    },
+    {
+      "package": "SummarizedExperiment",
+      "role": "Imports"
+    },
+    {
+      "package": "tibble",
+      "role": "Imports"
+    },
+    {
+      "package": "tidyr",
+      "role": "Imports"
+    },
+    {
+      "package": "tools",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocStyle",
+      "role": "Suggests"
+    },
+    {
+      "package": "ComplexUpset",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "version": ">= 3.0.0",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-37",
+      "n": 24
+    },
+    {
+      "week": "2026-40",
+      "n": 1
+    },
+    {
+      "week": "2026-41",
+      "n": 1
+    },
+    {
+      "week": "2026-47",
+      "n": 1
+    },
+    {
+      "week": "2026-48",
+      "n": 2
+    },
+    {
+      "week": "2026-49",
+      "n": 1
+    }
+  ],
+  "_tags": [],
+  "_topics": [
+    "chipseq",
+    "atacseq",
+    "peakdetection",
+    "epigenetics",
+    "sequencing",
+    "qualitycontrol",
+    "multiplecomparison",
+    "software"
+  ],
+  "_stars": 0,
+  "_contributors": [
+    {
+      "user": "sebastian-gregoricchio",
+      "count": 30,
+      "uuid": 52447016
+    }
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 490,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 49,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/consensusRegions"
+  },
+  "_devurl": "https://github.com/sebastian-gregoricchio/consensusregions",
+  "_searchresults": 3,
+  "_abi": {
+    "exports": [
+      {
+        "key": "consensusRegions::ConsensusRegions",
+        "hash": "1d40867f2c92fced"
+      },
+      {
+        "key": "consensusRegions::ThresholdCalibration",
+        "hash": "2e9e9b557c7e5456"
+      },
+      {
+        "key": "consensusRegions::ThresholdCalibrationOrNULL",
+        "hash": "7386d418fd1d66df"
+      },
+      {
+        "key": "consensusRegions::generic:analysisParameters",
+        "hash": "32105c21c7c3c1b4"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationAchievedFDR",
+        "hash": "7672acfbbb170478"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationCurve",
+        "hash": "a158e797d288eb1a"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationResult",
+        "hash": "68d1daf588d4aa32"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationSeed",
+        "hash": "667b6ae9f41467bd"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationTargetFDR",
+        "hash": "318ac28cd88ffd06"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationThreshold",
+        "hash": "b3aafd5a6475f2c1"
+      },
+      {
+        "key": "consensusRegions::generic:calibrationThresholdNegLog10",
+        "hash": "13f61f12512bb14a"
+      },
+      {
+        "key": "consensusRegions::generic:consensusRanges",
+        "hash": "d74a58da0b4c8bdd"
+      },
+      {
+        "key": "consensusRegions::generic:consensusStats",
+        "hash": "8ff28c64256b423a"
+      },
+      {
+        "key": "consensusRegions::generic:nullStatistics",
+        "hash": "091c120678f36fa8"
+      },
+      {
+        "key": "consensusRegions::generic:observedStatistics",
+        "hash": "0122442cd53ebcee"
+      },
+      {
+        "key": "consensusRegions::generic:peakSets",
+        "hash": "1de90ebde32636e4"
+      },
+      {
+        "key": "consensusRegions::generic:replicateWeights",
+        "hash": "95656337e25ff170"
+      }
+    ],
+    "imports": []
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/consensusRegions.html",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/readme.html",
+    "extra/readme.md"
+  ],
+  "_homeurl": "https://github.com/sebastian-gregoricchio/consensusregions",
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Sebastian Gregoricchio",
+      "email": "s.gregoricchio@nki.nl",
+      "orcid": "0000-0001-9209-5403",
+      "role": [
+        "aut",
+        "cre"
+      ]
+    }
+  ],
+  "_exports": [
+    "analysisParameters",
+    "asSummarizedExperiment",
+    "buildConsensus",
+    "calibrateThreshold",
+    "calibrationAchievedFDR",
+    "calibrationCurve",
+    "calibrationResult",
+    "calibrationSeed",
+    "calibrationTargetFDR",
+    "calibrationThreshold",
+    "calibrationThresholdNegLog10",
+    "combineEvidence",
+    "computeReplicateWeights",
+    "consensusRanges",
+    "consensusStats",
+    "exportConsensus",
+    "nullStatistics",
+    "observedStatistics",
+    "peakSets",
+    "plotCalibration",
+    "plotJaccard",
+    "plotRescue",
+    "plotUpset",
+    "readPeakSets",
+    "recentrePeaks",
+    "replicateWeights",
+    "runConsensus",
+    "show"
+  ],
+  "_help": [
+    {
+      "page": "consensusRegions-package",
+      "title": "consensusRegions: consensus peaks across replicated experiments",
+      "topics": [
+        "consensusRegions-package",
+        "consensusRegions"
+      ]
+    },
+    {
+      "page": "asSummarizedExperiment",
+      "title": "Hand the consensus over to a differential analysis",
+      "topics": [
+        "asSummarizedExperiment"
+      ]
+    },
+    {
+      "page": "buildConsensus",
+      "title": "Build consensus regions from replicated peak calls",
+      "topics": [
+        "buildConsensus"
+      ]
+    },
+    {
+      "page": "calibrateThreshold",
+      "title": "Calibrate the combined significance threshold",
+      "topics": [
+        "calibrateThreshold"
+      ]
+    },
+    {
+      "page": "combineEvidence",
+      "title": "Combine the evidence carried by overlapping peaks",
+      "topics": [
+        "combineEvidence"
+      ]
+    },
+    {
+      "page": "computeReplicateWeights",
+      "title": "Derive per-replicate weights",
+      "topics": [
+        "computeReplicateWeights"
+      ]
+    },
+    {
+      "page": "ConsensusRegions-accessors",
+      "title": "Accessors for ConsensusRegions objects",
+      "topics": [
+        "analysisParameters",
+        "analysisParameters,ConsensusRegions-method",
+        "calibrationResult",
+        "calibrationResult,ConsensusRegions-method",
+        "consensusRanges",
+        "consensusRanges,ConsensusRegions-method",
+        "ConsensusRegions-accessors",
+        "consensusStats",
+        "consensusStats,ConsensusRegions-method",
+        "peakSets",
+        "peakSets,ConsensusRegions-method",
+        "replicateWeights",
+        "replicateWeights,ConsensusRegions-method"
+      ]
+    },
+    {
+      "page": "ConsensusRegions-class",
+      "title": "ConsensusRegions class",
+      "topics": [
+        "ConsensusRegions-class"
+      ]
+    },
+    {
+      "page": "exportConsensus",
+      "title": "Write the results to disk",
+      "topics": [
+        "exportConsensus"
+      ]
+    },
+    {
+      "page": "ConsensusRegions-length",
+      "title": "Number of consensus regions",
+      "topics": [
+        "length,ConsensusRegions-method"
+      ]
+    },
+    {
+      "page": "plotCalibration",
+      "title": "The calibration curve",
+      "topics": [
+        "plotCalibration"
+      ]
+    },
+    {
+      "page": "plotJaccard",
+      "title": "Pairwise agreement between replicates",
+      "topics": [
+        "plotJaccard"
+      ]
+    },
+    {
+      "page": "plotRescue",
+      "title": "Rescue and discard rates per replicate",
+      "topics": [
+        "plotRescue"
+      ]
+    },
+    {
+      "page": "plotUpset",
+      "title": "Which replicates contribute to each consensus region",
+      "topics": [
+        "plotUpset"
+      ]
+    },
+    {
+      "page": "readPeakSets",
+      "title": "Read peak files into a GRangesList",
+      "topics": [
+        "readPeakSets"
+      ]
+    },
+    {
+      "page": "recentrePeaks",
+      "title": "Recover summits and return fixed-width regions",
+      "topics": [
+        "recentrePeaks"
+      ]
+    },
+    {
+      "page": "runConsensus",
+      "title": "Run the whole analysis in one call",
+      "topics": [
+        "runConsensus"
+      ]
+    },
+    {
+      "page": "ConsensusRegions-show",
+      "title": "Display a ConsensusRegions object",
+      "topics": [
+        "show,ConsensusRegions-method"
+      ]
+    },
+    {
+      "page": "show-ThresholdCalibration-method",
+      "title": "Summary of a threshold calibration",
+      "topics": [
+        "show,ThresholdCalibration-method"
+      ]
+    },
+    {
+      "page": "ThresholdCalibration-accessors",
+      "title": "Accessors for ThresholdCalibration objects",
+      "topics": [
+        "$,ThresholdCalibration-method",
+        "calibrationAchievedFDR",
+        "calibrationAchievedFDR,ThresholdCalibration-method",
+        "calibrationCurve",
+        "calibrationCurve,ThresholdCalibration-method",
+        "calibrationSeed",
+        "calibrationSeed,ThresholdCalibration-method",
+        "calibrationTargetFDR",
+        "calibrationTargetFDR,ThresholdCalibration-method",
+        "calibrationThreshold",
+        "calibrationThreshold,ThresholdCalibration-method",
+        "calibrationThresholdNegLog10",
+        "calibrationThresholdNegLog10,ThresholdCalibration-method",
+        "nullStatistics",
+        "nullStatistics,ThresholdCalibration-method",
+        "observedStatistics",
+        "observedStatistics,ThresholdCalibration-method",
+        "ThresholdCalibration-accessors"
+      ]
+    },
+    {
+      "page": "ThresholdCalibration-class",
+      "title": "ThresholdCalibration class",
+      "topics": [
+        "ThresholdCalibration-class"
+      ]
+    }
+  ],
+  "_readme": "https://github.com/bioc/consensusRegions/raw/HEAD/README.md",
+  "_rundeps": [
+    "abind",
+    "askpass",
+    "BH",
+    "Biobase",
+    "BiocBaseUtils",
+    "BiocGenerics",
+    "BiocIO",
+    "BiocParallel",
+    "Biostrings",
+    "bitops",
+    "cigarillo",
+    "cli",
+    "codetools",
+    "cpp11",
+    "crayon",
+    "curl",
+    "DelayedArray",
+    "dplyr",
+    "farver",
+    "formatR",
+    "futile.logger",
+    "futile.options",
+    "generics",
+    "GenomeInfoDb",
+    "GenomicAlignments",
+    "GenomicRanges",
+    "ggplot2",
+    "glue",
+    "gtable",
+    "httr",
+    "IRanges",
+    "isoband",
+    "jsonlite",
+    "labeling",
+    "lambda.r",
+    "lattice",
+    "lifecycle",
+    "magrittr",
+    "Matrix",
+    "MatrixGenerics",
+    "matrixStats",
+    "mime",
+    "openssl",
+    "pillar",
+    "pkgconfig",
+    "purrr",
+    "R6",
+    "RColorBrewer",
+    "RCurl",
+    "restfulr",
+    "Rhtslib",
+    "rjson",
+    "rlang",
+    "Rsamtools",
+    "rtracklayer",
+    "S4Arrays",
+    "S4Vectors",
+    "S7",
+    "scales",
+    "Seqinfo",
+    "snow",
+    "SparseArray",
+    "stringi",
+    "stringr",
+    "SummarizedExperiment",
+    "sys",
+    "tibble",
+    "tidyr",
+    "tidyselect",
+    "UCSC.utils",
+    "utf8",
+    "vctrs",
+    "viridisLite",
+    "withr",
+    "XML",
+    "XVector",
+    "yaml"
+  ],
+  "_vignettes": [
+    {
+      "source": "consensusRegions.vignette.Rmd",
+      "filename": "consensusRegions.vignette.html",
+      "title": "Consensus regions across replicated experiments",
+      "author": "Sebastian Gregoricchio, Ph.D.",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Introduction",
+        "Installation",
+        "Reading peaks",
+        "Chromosome naming",
+        "Call peaks permissively",
+        "Quick start",
+        "Weighting the replicates",
+        "Which weighting method to use",
+        "Choosing the combination method",
+        "How many replicates have to agree",
+        "Multiple testing",
+        "Calibrating the threshold",
+        "Input without statistics",
+        "Merging, and relative issues",
+        "Fixed-width regions",
+        "Handing over to a differential analysis",
+        "Blacklisting",
+        "Checking the result",
+        "Everything in one call",
+        "Session info"
+      ],
+      "created": "2026-09-08 11:11:13",
+      "modified": "2026-12-02 17:47:20",
+      "commits": 10
+    }
+  ],
+  "_score": 3.4771212547196626,
+  "_indexed": true,
+  "_nocasepkg": "consensusregions",
+  "_universes": [
+    "bioc",
+    "sebastian-gregoricchio"
+  ],
+  "_previous": "1.1.0",
+  "_binaries": [
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:37:20.000Z",
+      "distro": "resolute",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/408a2e199a38d63a66f180d18a01d7095d9ea1c82ff65986fcd0f3d6d2b767d2",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:37:35.000Z",
+      "distro": "resolute",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/a4a91cde201d8d8965cd0ad7044bea4510388cb7a0dc46c62c23092cad1f42f1",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:36:02.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/5075b69ad29bf3024ba0862048aa114720ea2e7412ebc7546161a2e55cd92070",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:36:01.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/249d6f6fe0989f5afc4970edb15af5dc1dfba9d132d561e31ed74442026c22e4",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:36:25.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/c64a6258a1b337cab90fcb5e635e7555e94b8123f2703ab9a91865cf7be2849d",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:35:10.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/6a30344d51a4c2ac154189415ac4d07cf1717bde4ec84a81eb4b8280718a3ec2",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:35:02.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/69f1dfbab224d8d64d1bded7bd2ab49a5d55193464ea35455a42de8650df7d58",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-03T09:35:24.000Z",
+      "commit": "11d9c31ead50c7101fe677b4d668f945352c38a6",
+      "fileid": "https://r2.ropensci.org/57a8f1481df58640d2235d51a936929a889c33ee80b246c12c204bdec84fe25f",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47075265425"
+    }
+  ]
+}
