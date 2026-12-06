@@ -1,0 +1,1366 @@
+{
+  "_id": "6b148aaab4261f79811dad1b",
+  "Package": "WithinHostExperiment",
+  "Title": "Within-Host Pathogen Variant QC, Diversity, and Bottleneck",
+  "Version": "1.1.3",
+  "Authors@R": "person(\"Cuiwei\", \"Gao\", email = \"48gaocuiwei@gmail.com\",\nrole = c(\"aut\", \"cre\", \"cph\"),\ncomment = c(ORCID = \"0009-0002-4896-0601\"))",
+  "Description": "Provides a SummarizedExperiment-based container and\nworkflow functions for analysing intra-host single nucleotide\nvariants (iSNV) from pathogen deep sequencing data. Supports\nreplicate-aware quality control that flags calls without\ndeleting them and logs each step, multi-caller import\nharmonisation, within-host diversity quantification, and export\nof donor and recipient frequencies for transmission bottleneck\nestimation. The agreement of technical replicates can be judged\nby a fixed tolerance or against a beta-binomial sampling model\nthat allows for read depth, overdispersion between libraries\nand the caller's detection limit. Calls from upstream variant\ncallers (iVar, LoFreq, Freebayes) are held in one data object\nthat downstream analysis packages can use.",
+  "License": "Artistic-2.0",
+  "biocViews": "Genetics, VariantAnnotation, Sequencing, GenomicVariation,\nQualityControl, VariantDetection, DataImport",
+  "URL": "https://github.com/CuiweiG/WithinHostExperiment",
+  "BugReports": "https://github.com/CuiweiG/WithinHostExperiment/issues",
+  "Encoding": "UTF-8",
+  "Language": "en-GB",
+  "LazyData": "false",
+  "VignetteBuilder": "knitr",
+  "Config/testthat/edition": "3",
+  "Collate": "'AllClasses.R' 'AllGenerics.R'\n'WithinHostExperiment-package.R' 'adaptive-filter.R'\n'methods.R' 'annotate-genes.R' 'annotate-codon.R' 'bridge.R'\n'bottleneck-exact.R' 'bottleneck-quick.R'\n'consensus-sequences.R' 'consensus.R' 'contamination.R'\n'data.R' 'diversity.R' 'import-table.R' 'import-vcf.R'\n'longitudinal.R' 'modeling.R' 'neutrality.R' 'qc-concordance.R'\n'qc-filters.R' 'qc-replicate.R' 'qc-temporal.R' 'selection.R'\n'sfs.R' 'strand-bias.R' 'validation.R' 'visualization.R'\n'zzz.R'",
+  "RoxygenNote": "7.3.3",
+  "Config/pak/sysreqs": "make libbz2-dev liblzma-dev libpng-dev libxml2-dev\nlibssl-dev xz-utils zlib1g-dev",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-05 12:56:52 UTC",
+  "RemoteUrl": "https://github.com/bioc/WithinHostExperiment",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+  "NeedsCompilation": "no",
+  "Packaged": {
+    "Date": "2026-12-05 21:52:56 UTC",
+    "User": "root"
+  },
+  "Author": "Cuiwei Gao [aut, cre, cph] (ORCID:\n<https://orcid.org/0009-0002-4896-0601>)",
+  "Maintainer": "Cuiwei Gao <48gaocuiwei@gmail.com>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "WithinHostExperiment_1.1.3.tar.gz",
+  "_fileid": "https://r2.ropensci.org/6614264e599f6a778961b38b82f4976bbd99076bf950fe77606f5b1610795999",
+  "_filesize": 1604857,
+  "_sha256": "6614264e599f6a778961b38b82f4976bbd99076bf950fe77606f5b1610795999",
+  "_expires": "2027-03-15T22:05:28.000Z",
+  "_created": "2026-12-05T21:52:56.000Z",
+  "_published": "2026-12-05T22:05:30.197Z",
+  "_upstream": "https://github.com/bioc/WithinHostExperiment",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Cuiwei Gao",
+    "email": "48gaocuiwei@gmail.com",
+    "login": "cuiweig",
+    "mastodon": "@cuiweigao@mastodon.social",
+    "twitter": "@CuiweiG23",
+    "description": "R package developer \u00b7 Biostatistics \u00b7 Mechanical engineering \u00b7 Data analysis",
+    "uuid": 199837382,
+    "orcid": "0009-0002-4896-0601"
+  },
+  "_jobs": [
+    {
+      "job": 145842288727,
+      "time": 212,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "NOTE",
+      "artifact": "15955496401"
+    },
+    {
+      "job": 145842288690,
+      "time": 678,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "15955766586"
+    },
+    {
+      "job": 145842288700,
+      "time": 455,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15955861558"
+    },
+    {
+      "job": 145842288769,
+      "time": 458,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "15955981273"
+    },
+    {
+      "job": 145842288814,
+      "time": 420,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15955457385"
+    },
+    {
+      "job": 145840726984,
+      "time": 316,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15954918471"
+    },
+    {
+      "job": 145842288718,
+      "time": 160,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "OK",
+      "artifact": "15954927575"
+    },
+    {
+      "job": 145842288772,
+      "time": 510,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "15955049653"
+    },
+    {
+      "job": 145842288755,
+      "time": 510,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "15955936544"
+    },
+    {
+      "job": 145842288759,
+      "time": 524,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "15956125218"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 0,
+    "note": 4
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329",
+  "_commit": {
+    "id": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+    "author": "Cuiwei Gao <48gaocuiwei@gmail.com>",
+    "committer": "Cuiwei Gao <48gaocuiwei@gmail.com>",
+    "message": "Add dependence and SEQC2 benchmarks and refine the estimate near 0\n\nAdd benchmark_dependence.R, which simulates two kinds of dependence that\nthe main benchmark leaves out: between the pairwise tests of three\nreplicates, and between the sites of a library. Given the\noverdispersion the data were drawn with, the rule for three replicates,\nthe smallest pairwise p-value times three, rejected 1.9% to 4.3% of\nconcordant sites at a nominal 5%, against 2.8% to 5.1% for the first\ntwo replicates alone. With the sites of a library tied by a Gaussian\ncopula, the Benjamini-Hochberg adjustment at 5% kept its false\ndiscovery rate between 3.2% and 3.8%. The script also compares the\npackage's interval for the overdispersion with two others.\nBias-corrected percentiles did no better overall. A profile likelihood\ndid a little better on average while the samples shared one\noverdispersion, but much worse when their overdispersions differed, and\nworse the more a library's sites were correlated, where the package's\ninterval widened and its coverage did not fall. The package keeps its\npercentile interval.\n\nAdd prepare_seqc2_data.R and analyse_seqc2_data.R, which run the\nreplicate test on one assay of the SEQC2 liquid-biopsy study (Deveson\net al. 2021; Gong et al. 2022), the Roche AVENIO ctDNA Expanded Kit:\nthree laboratories each made four libraries of every dilution of a\nreference sample whose variants are known (Jones et al. 2021). The\ninputs come from figshare under CC BY 4.0 and are checked against their\nchecksums; they are not tracked. Two libraries that one laboratory made\nof one dilution at one input hold each variant at one frequency, so\nevery flag on them is false. With the overdispersion estimated from the\nother laboratories' libraries of the same sample and input, the test\nflagged 5.1% of 3,103 site-pairs at a nominal 5%, where the binomial\ntest flagged 8.1%. Libraries of two dilutions hold the same variants at\nfrequencies about five-fold apart, so every flag on them is right: the",
+    "time": 1796475412
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "R",
+      "version": ">= 4.5.0",
+      "role": "Depends"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocGenerics",
+      "role": "Imports"
+    },
+    {
+      "package": "S4Vectors",
+      "version": ">= 0.32.0",
+      "role": "Imports"
+    },
+    {
+      "package": "IRanges",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomicRanges",
+      "role": "Imports"
+    },
+    {
+      "package": "SummarizedExperiment",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomeInfoDb",
+      "role": "Imports"
+    },
+    {
+      "package": "Biostrings",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomicFeatures",
+      "role": "Imports"
+    },
+    {
+      "package": "VariantAnnotation",
+      "role": "Imports"
+    },
+    {
+      "package": "graphics",
+      "role": "Imports"
+    },
+    {
+      "package": "stats",
+      "role": "Imports"
+    },
+    {
+      "package": "tools",
+      "role": "Imports"
+    },
+    {
+      "package": "utils",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocStyle",
+      "role": "Suggests"
+    },
+    {
+      "package": "ggplot2",
+      "version": ">= 3.4.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "patchwork",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "version": ">= 3.1.5",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "role": "Suggests"
+    },
+    {
+      "package": "BiocCheck",
+      "role": "Suggests"
+    },
+    {
+      "package": "rtracklayer",
+      "role": "Suggests"
+    },
+    {
+      "package": "txdbmaker",
+      "role": "Suggests"
+    },
+    {
+      "package": "MSA2dist",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-14",
+      "n": 7
+    },
+    {
+      "week": "2026-15",
+      "n": 5
+    },
+    {
+      "week": "2026-37",
+      "n": 10
+    },
+    {
+      "week": "2026-38",
+      "n": 15
+    },
+    {
+      "week": "2026-43",
+      "n": 165
+    },
+    {
+      "week": "2026-47",
+      "n": 1
+    },
+    {
+      "week": "2026-48",
+      "n": 19
+    },
+    {
+      "week": "2026-49",
+      "n": 1
+    }
+  ],
+  "_tags": [],
+  "_bioc": [
+    {
+      "branch": "devel",
+      "version": "1.1.2",
+      "bioc": "3.25",
+      "repository": "bioc",
+      "r": "4.7.0"
+    },
+    {
+      "branch": "release",
+      "version": "1.0.0",
+      "bioc": "3.24",
+      "repository": "bioc",
+      "r": "4.6.0"
+    }
+  ],
+  "_topics": [
+    "genetics",
+    "variantannotation",
+    "sequencing",
+    "genomicvariation",
+    "qualitycontrol",
+    "variantdetection",
+    "dataimport",
+    "bioconductor",
+    "bioconductor-package",
+    "bioinformatics",
+    "deep-sequencing",
+    "genomics",
+    "isnv",
+    "pathogen-genomics",
+    "quality-control",
+    "sars-cov-2",
+    "summarizedexperiment",
+    "transmission-bottleneck",
+    "viral-genomics",
+    "within-host-evolution"
+  ],
+  "_stars": 0,
+  "_contributors": [
+    {
+      "user": "cuiweig",
+      "count": 223,
+      "uuid": 199837382
+    }
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 492,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 37,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/WithinHostExperiment"
+  },
+  "_devurl": "https://github.com/cuiweig/withinhostexperiment",
+  "_searchresults": 6,
+  "_abi": {
+    "exports": [
+      {
+        "key": "WithinHostExperiment::ConcordanceRule",
+        "hash": "58047cf2db8d4279"
+      },
+      {
+        "key": "WithinHostExperiment::ConcordanceRuleOrNULL",
+        "hash": "f987d9a40a9c8012"
+      },
+      {
+        "key": "WithinHostExperiment::ISNVFilter",
+        "hash": "ad87a75305f26f38"
+      },
+      {
+        "key": "WithinHostExperiment::SamplingConcordanceRule",
+        "hash": "cc256c4868984c73"
+      },
+      {
+        "key": "WithinHostExperiment::WithinHostExperiment",
+        "hash": "c002eae297967eac"
+      },
+      {
+        "key": "WithinHostExperiment::WithinHostSFS",
+        "hash": "adca715fa6bbb7a6"
+      },
+      {
+        "key": "WithinHostExperiment::generic:annotateCodonChange",
+        "hash": "0b427ccf059a6ea7"
+      },
+      {
+        "key": "WithinHostExperiment::generic:annotateGenes",
+        "hash": "ae2f899958074cb1"
+      },
+      {
+        "key": "WithinHostExperiment::generic:calcDiversity",
+        "hash": "0fc11660aef33109"
+      },
+      {
+        "key": "WithinHostExperiment::generic:calcNeutralityTests",
+        "hash": "2a447987791af0bb"
+      },
+      {
+        "key": "WithinHostExperiment::generic:consensusSequences",
+        "hash": "b154e59d6ae70604"
+      },
+      {
+        "key": "WithinHostExperiment::generic:flagISNV",
+        "hash": "c43604072023b926"
+      },
+      {
+        "key": "WithinHostExperiment::generic:pNpSWithinHost",
+        "hash": "50f5a1fdb386ffab"
+      },
+      {
+        "key": "WithinHostExperiment::generic:passedISNV",
+        "hash": "27c596015e6a5b2b"
+      },
+      {
+        "key": "WithinHostExperiment::generic:qcFilters",
+        "hash": "006b1ce7fe77fefa"
+      },
+      {
+        "key": "WithinHostExperiment::generic:qcFilters<-",
+        "hash": "2d48ce282cfe52a7"
+      },
+      {
+        "key": "WithinHostExperiment::generic:qcLog",
+        "hash": "296e8df3a324ed3f"
+      },
+      {
+        "key": "WithinHostExperiment::generic:qcLog<-",
+        "hash": "1f9810695c98902a"
+      },
+      {
+        "key": "WithinHostExperiment::generic:transmissionPairs",
+        "hash": "239c542432fc0504"
+      }
+    ],
+    "imports": [
+      {
+        "key": "S4Vectors::Annotated",
+        "hash": "9b5b8ee6ad9969f8"
+      },
+      {
+        "key": "S4Vectors::RectangularData",
+        "hash": "d414a10823a4aada"
+      },
+      {
+        "key": "S4Vectors::Vector",
+        "hash": "09cab0bd77ae353b"
+      },
+      {
+        "key": "S4Vectors::generic:combineCols",
+        "hash": "989e6ccde2b5752b"
+      },
+      {
+        "key": "S4Vectors::generic:combineRows",
+        "hash": "7b8fd66bfa4396a3"
+      },
+      {
+        "key": "S4Vectors::vector_OR_Vector",
+        "hash": "f3fc18c9f8ff2633"
+      },
+      {
+        "key": "SummarizedExperiment::RangedSummarizedExperiment",
+        "hash": "f15c4460724886cc"
+      },
+      {
+        "key": "SummarizedExperiment::SummarizedExperiment",
+        "hash": "d53ca73257d1e8cf"
+      }
+    ]
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/readme.html",
+    "extra/readme.md",
+    "extra/WithinHostExperiment.html"
+  ],
+  "_homeurl": "https://github.com/cuiweig/withinhostexperiment",
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Cuiwei Gao",
+      "email": "48gaocuiwei@gmail.com",
+      "orcid": "0009-0002-4896-0601",
+      "role": [
+        "aut",
+        "cre",
+        "cph"
+      ]
+    }
+  ],
+  "_exports": [
+    "adaptiveFilter",
+    "annotateCodonChange",
+    "annotateGenes",
+    "asViralBottleneckInput",
+    "benchmarkCallers",
+    "buildSFS",
+    "buildSFSList",
+    "calcCallerConcordance",
+    "calcDiversity",
+    "calcNeutralityTests",
+    "calcReplicateConcordance",
+    "calcSharedVariants",
+    "chao1ISNV",
+    "checkDiversityPlausibility",
+    "combineCols",
+    "combineRows",
+    "compareDiversity",
+    "compareSFS",
+    "ConcordanceRule",
+    "consensusISNV",
+    "consensusSequences",
+    "correctSFSBias",
+    "detectCrossContamination",
+    "detectEmergingVariants",
+    "estimateOverdispersion",
+    "estimateSelectionCoefficient",
+    "exactBottleneck",
+    "exportPairFrequencies",
+    "fitDiversityModel",
+    "flagISNV",
+    "flagPrimerSites",
+    "flagReplicateDiscordance",
+    "flagStrandBiasSCI",
+    "flagTemporalInconsistency",
+    "fusFs",
+    "ISNVFilter",
+    "multitestCorrection",
+    "neutralityFromSFS",
+    "passedISNV",
+    "permutationTest",
+    "piISNV",
+    "plotFrequencySpectrum",
+    "plotFrequencyTrajectory",
+    "plotPairScatter",
+    "plotQCDashboard",
+    "plotSFS",
+    "pNpSWithinHost",
+    "qcFilters",
+    "qcFilters<-",
+    "qcLog",
+    "qcLog<-",
+    "qcSummary",
+    "quickBottleneck",
+    "readWithinHost",
+    "readWithinHostTable",
+    "sciStrandBias",
+    "shannonISNV",
+    "show",
+    "simpsonISNV",
+    "tajimaD",
+    "trackFrequency",
+    "transmissionPairs",
+    "wattersonISNV",
+    "WithinHostExperiment"
+  ],
+  "_datasets": [
+    {
+      "name": "example_whe",
+      "title": "Example WithinHostExperiment dataset",
+      "object": "example_whe",
+      "file": "example_whe.rda",
+      "class": [
+        "WithinHostExperiment"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": false
+    }
+  ],
+  "_help": [
+    {
+      "page": "WithinHostExperiment-package",
+      "title": "WithinHostExperiment: Within-Host Pathogen Variant QC, Diversity, and Bottleneck",
+      "topics": [
+        "WithinHostExperiment-package"
+      ]
+    },
+    {
+      "page": "adaptiveFilter",
+      "title": "Create a technology-appropriate ISNVFilter",
+      "topics": [
+        "adaptiveFilter"
+      ]
+    },
+    {
+      "page": "annotateCodonChange",
+      "title": "Codon and amino acid consequence of each SNV",
+      "topics": [
+        "annotateCodonChange",
+        "annotateCodonChange,WithinHostExperiment,ANY,character-method",
+        "annotateCodonChange,WithinHostExperiment,ANY,XString-method",
+        "annotateCodonChange,WithinHostExperiment,character,DNAStringSet-method",
+        "annotateCodonChange,WithinHostExperiment,GRanges,DNAStringSet-method",
+        "annotateCodonChange,WithinHostExperiment,GRangesList,DNAStringSet-method",
+        "annotateCodonChange,WithinHostExperiment,TxDb,DNAStringSet-method"
+      ]
+    },
+    {
+      "page": "annotateGenes",
+      "title": "Label variant sites with the genes they overlap",
+      "topics": [
+        "annotateGenes",
+        "annotateGenes,WithinHostExperiment,GRanges-method",
+        "annotateGenes,WithinHostExperiment,TxDb-method"
+      ]
+    },
+    {
+      "page": "asViralBottleneckInput",
+      "title": "Export data for ViralBottleneck package",
+      "topics": [
+        "asViralBottleneckInput"
+      ]
+    },
+    {
+      "page": "benchmarkCallers",
+      "title": "Benchmark variant callers against truth or each other",
+      "topics": [
+        "benchmarkCallers"
+      ]
+    },
+    {
+      "page": "buildSFS",
+      "title": "Build a site frequency spectrum from a WithinHostExperiment",
+      "topics": [
+        "buildSFS"
+      ]
+    },
+    {
+      "page": "buildSFSList",
+      "title": "Build SFS for all samples in a WithinHostExperiment",
+      "topics": [
+        "buildSFSList"
+      ]
+    },
+    {
+      "page": "calcCallerConcordance",
+      "title": "Pairwise caller concordance matrix",
+      "topics": [
+        "calcCallerConcordance"
+      ]
+    },
+    {
+      "page": "calcDiversity",
+      "title": "Compute within-host diversity indices",
+      "topics": [
+        "calcDiversity",
+        "calcDiversity,WithinHostExperiment-method"
+      ]
+    },
+    {
+      "page": "calcNeutralityTests",
+      "title": "Compute neutrality test statistics",
+      "topics": [
+        "calcNeutralityTests",
+        "calcNeutralityTests,WithinHostExperiment-method"
+      ]
+    },
+    {
+      "page": "calcReplicateConcordance",
+      "title": "Test the agreement of technical replicates against a sampling model",
+      "topics": [
+        "calcReplicateConcordance"
+      ]
+    },
+    {
+      "page": "calcSharedVariants",
+      "title": "Calculate shared variant statistics",
+      "topics": [
+        "calcSharedVariants"
+      ]
+    },
+    {
+      "page": "chao1ISNV",
+      "title": "Chao1 richness estimator for iSNV data",
+      "topics": [
+        "chao1ISNV"
+      ]
+    },
+    {
+      "page": "checkDiversityPlausibility",
+      "title": "Check diversity estimates against heuristic plausibility ranges",
+      "topics": [
+        "checkDiversityPlausibility"
+      ]
+    },
+    {
+      "page": "coerce-WHE",
+      "title": "Convert between WithinHostExperiment, data.frame, VRanges and VCF",
+      "topics": [
+        "coerce,VCF,WithinHostExperiment-method",
+        "coerce,VRanges,WithinHostExperiment-method",
+        "coerce,WithinHostExperiment,data.frame-method",
+        "coerce,WithinHostExperiment,VRanges-method",
+        "coerce-WHE"
+      ]
+    },
+    {
+      "page": "compareDiversity",
+      "title": "Compare diversity between sample groups",
+      "topics": [
+        "compareDiversity"
+      ]
+    },
+    {
+      "page": "compareSFS",
+      "title": "Compare two within-host SFS objects",
+      "topics": [
+        "compareSFS"
+      ]
+    },
+    {
+      "page": "ConcordanceRule",
+      "title": "Create a ConcordanceRule object",
+      "topics": [
+        "ConcordanceRule"
+      ]
+    },
+    {
+      "page": "ConcordanceRule-class",
+      "title": "ConcordanceRule: agreement required between technical replicates",
+      "topics": [
+        ".ConcordanceRule",
+        "ConcordanceRule-class",
+        "show,ConcordanceRule-method"
+      ]
+    },
+    {
+      "page": "consensusISNV",
+      "title": "Multi-caller consensus iSNV detection",
+      "topics": [
+        "consensusISNV"
+      ]
+    },
+    {
+      "page": "consensusSequences",
+      "title": "Consensus sequence of each sample",
+      "topics": [
+        "consensusSequences",
+        "consensusSequences,WithinHostExperiment,character-method",
+        "consensusSequences,WithinHostExperiment,DNAStringSet-method",
+        "consensusSequences,WithinHostExperiment,XString-method"
+      ]
+    },
+    {
+      "page": "correctSFSBias",
+      "title": "Correct ascertainment bias in the within-host SFS",
+      "topics": [
+        "correctSFSBias"
+      ]
+    },
+    {
+      "page": "detectCrossContamination",
+      "title": "Detect potential cross-contamination between samples",
+      "topics": [
+        "detectCrossContamination"
+      ]
+    },
+    {
+      "page": "detectEmergingVariants",
+      "title": "Detect emerging variants across time points",
+      "topics": [
+        "detectEmergingVariants"
+      ]
+    },
+    {
+      "page": "estimateOverdispersion",
+      "title": "Estimate the overdispersion of technical replicates",
+      "topics": [
+        "estimateOverdispersion"
+      ]
+    },
+    {
+      "page": "estimateSelectionCoefficient",
+      "title": "Estimate selection coefficient from frequency trajectory",
+      "topics": [
+        "estimateSelectionCoefficient"
+      ]
+    },
+    {
+      "page": "exactBottleneck",
+      "title": "Exact bottleneck size estimation",
+      "topics": [
+        "exactBottleneck"
+      ]
+    },
+    {
+      "page": "example_whe",
+      "title": "Example WithinHostExperiment dataset",
+      "topics": [
+        "example_whe"
+      ]
+    },
+    {
+      "page": "exportPairFrequencies",
+      "title": "Export donor-recipient frequency table",
+      "topics": [
+        "exportPairFrequencies"
+      ]
+    },
+    {
+      "page": "fitDiversityModel",
+      "title": "Fit a linear model to diversity data",
+      "topics": [
+        "fitDiversityModel"
+      ]
+    },
+    {
+      "page": "flagISNV",
+      "title": "Flag iSNV sites based on quality criteria",
+      "topics": [
+        "flagISNV",
+        "flagISNV,WithinHostExperiment-method"
+      ]
+    },
+    {
+      "page": "flagPrimerSites",
+      "title": "Flag iSNVs in primer binding regions",
+      "topics": [
+        "flagPrimerSites"
+      ]
+    },
+    {
+      "page": "flagReplicateDiscordance",
+      "title": "Flag iSNVs with replicate discordance",
+      "topics": [
+        "flagReplicateDiscordance"
+      ]
+    },
+    {
+      "page": "flagStrandBiasSCI",
+      "title": "Flag strand-biased iSNVs using the SCI metric",
+      "topics": [
+        "flagStrandBiasSCI"
+      ]
+    },
+    {
+      "page": "flagTemporalInconsistency",
+      "title": "Flag temporally inconsistent iSNVs in longitudinal data",
+      "topics": [
+        "flagTemporalInconsistency"
+      ]
+    },
+    {
+      "page": "fusFs",
+      "title": "Fu's Fs statistic",
+      "topics": [
+        "fusFs"
+      ]
+    },
+    {
+      "page": "ISNVFilter",
+      "title": "Create an ISNVFilter object",
+      "topics": [
+        "ISNVFilter"
+      ]
+    },
+    {
+      "page": "ISNVFilter-class",
+      "title": "ISNVFilter: Quality control filter for iSNV analysis",
+      "topics": [
+        ".ISNVFilter",
+        "ISNVFilter-class",
+        "show,ISNVFilter-method"
+      ]
+    },
+    {
+      "page": "multitestCorrection",
+      "title": "Multiple testing correction for p-values",
+      "topics": [
+        "multitestCorrection"
+      ]
+    },
+    {
+      "page": "neutralityFromSFS",
+      "title": "Compute all neutrality statistics from a WithinHostSFS",
+      "topics": [
+        "neutralityFromSFS"
+      ]
+    },
+    {
+      "page": "permutationTest",
+      "title": "Permutation test for two-group comparison",
+      "topics": [
+        "permutationTest"
+      ]
+    },
+    {
+      "page": "piISNV",
+      "title": "Nucleotide diversity (pi) from iSNV frequencies",
+      "topics": [
+        "piISNV"
+      ]
+    },
+    {
+      "page": "plotFrequencySpectrum",
+      "title": "Plot iSNV frequency spectrum",
+      "topics": [
+        "plotFrequencySpectrum"
+      ]
+    },
+    {
+      "page": "plotFrequencyTrajectory",
+      "title": "Plot allele frequency trajectories over time",
+      "topics": [
+        "plotFrequencyTrajectory"
+      ]
+    },
+    {
+      "page": "plotPairScatter",
+      "title": "Plot donor-recipient frequency scatter",
+      "topics": [
+        "plotPairScatter"
+      ]
+    },
+    {
+      "page": "plotQCDashboard",
+      "title": "QC dashboard plot",
+      "topics": [
+        "plotQCDashboard"
+      ]
+    },
+    {
+      "page": "plotSFS",
+      "title": "Plot a within-host site frequency spectrum",
+      "topics": [
+        "plotSFS"
+      ]
+    },
+    {
+      "page": "pNpSWithinHost",
+      "title": "Within-host pN/pS ratio",
+      "topics": [
+        "pNpSWithinHost",
+        "pNpSWithinHost,WithinHostExperiment,ANY,character-method",
+        "pNpSWithinHost,WithinHostExperiment,ANY,XString-method",
+        "pNpSWithinHost,WithinHostExperiment,character,DNAStringSet-method",
+        "pNpSWithinHost,WithinHostExperiment,GRanges,DNAStringSet-method",
+        "pNpSWithinHost,WithinHostExperiment,GRangesList,DNAStringSet-method",
+        "pNpSWithinHost,WithinHostExperiment,TxDb,DNAStringSet-method"
+      ]
+    },
+    {
+      "page": "WHE-accessors",
+      "title": "Access the QC audit log",
+      "topics": [
+        "passedISNV",
+        "passedISNV,WithinHostExperiment-method",
+        "qcFilters",
+        "qcFilters,WithinHostExperiment-method",
+        "qcFilters<-",
+        "qcFilters<-,WithinHostExperiment-method",
+        "qcLog",
+        "qcLog,WithinHostExperiment-method",
+        "qcLog<-",
+        "qcLog<-,WithinHostExperiment-method",
+        "transmissionPairs",
+        "transmissionPairs,WithinHostExperiment-method"
+      ]
+    },
+    {
+      "page": "qcSummary",
+      "title": "Generate a QC summary report",
+      "topics": [
+        "qcSummary"
+      ]
+    },
+    {
+      "page": "quickBottleneck",
+      "title": "Quick bottleneck size estimation (beta-binomial approximate MLE)",
+      "topics": [
+        "quickBottleneck"
+      ]
+    },
+    {
+      "page": "readWithinHost",
+      "title": "Import iSNV data from VCF files",
+      "topics": [
+        "readWithinHost"
+      ]
+    },
+    {
+      "page": "readWithinHostTable",
+      "title": "Import iSNV data from tabular files",
+      "topics": [
+        "readWithinHostTable"
+      ]
+    },
+    {
+      "page": "SamplingConcordanceRule-class",
+      "title": "SamplingConcordanceRule: replicate agreement judged against a sampling model",
+      "topics": [
+        ".SamplingConcordanceRule",
+        "SamplingConcordanceRule-class",
+        "show,SamplingConcordanceRule-method"
+      ]
+    },
+    {
+      "page": "sciStrandBias",
+      "title": "Strand Coverage Imbalance (SCI) score",
+      "topics": [
+        "sciStrandBias"
+      ]
+    },
+    {
+      "page": "shannonISNV",
+      "title": "Shannon entropy from iSNV frequencies",
+      "topics": [
+        "shannonISNV"
+      ]
+    },
+    {
+      "page": "simpsonISNV",
+      "title": "Simpson diversity index for iSNV frequencies",
+      "topics": [
+        "simpsonISNV"
+      ]
+    },
+    {
+      "page": "tajimaD",
+      "title": "Tajima's D statistic",
+      "topics": [
+        "tajimaD"
+      ]
+    },
+    {
+      "page": "trackFrequency",
+      "title": "Track variant frequency trajectories over time",
+      "topics": [
+        "trackFrequency"
+      ]
+    },
+    {
+      "page": "wattersonISNV",
+      "title": "Watterson's theta from iSNV count",
+      "topics": [
+        "wattersonISNV"
+      ]
+    },
+    {
+      "page": "WHE-combine",
+      "title": "Combine WithinHostExperiment objects by rows or columns",
+      "topics": [
+        "combineCols,WithinHostExperiment-method",
+        "combineRows,WithinHostExperiment-method",
+        "WHE-combine"
+      ]
+    },
+    {
+      "page": "WithinHostExperiment",
+      "title": "Create a WithinHostExperiment from components",
+      "topics": [
+        "WithinHostExperiment"
+      ]
+    },
+    {
+      "page": "WithinHostExperiment-class",
+      "title": "WithinHostExperiment: Container for within-host pathogen variant data",
+      "topics": [
+        ".WithinHostExperiment",
+        "show,WithinHostExperiment-method",
+        "WithinHostExperiment-class",
+        "[,WithinHostExperiment,ANY,ANY,ANY-method"
+      ]
+    },
+    {
+      "page": "WithinHostSFS-class",
+      "title": "WithinHostSFS: Site Frequency Spectrum for within-host variants",
+      "topics": [
+        ".WithinHostSFS",
+        "show,WithinHostSFS-method",
+        "WithinHostSFS",
+        "WithinHostSFS-class"
+      ]
+    }
+  ],
+  "_readme": "https://github.com/bioc/WithinHostExperiment/raw/HEAD/README.md",
+  "_rundeps": [
+    "abind",
+    "AnnotationDbi",
+    "askpass",
+    "BH",
+    "Biobase",
+    "BiocBaseUtils",
+    "BiocGenerics",
+    "BiocIO",
+    "BiocParallel",
+    "Biostrings",
+    "bit",
+    "bit64",
+    "bitops",
+    "blob",
+    "BSgenome",
+    "cachem",
+    "cigarillo",
+    "cli",
+    "codetools",
+    "cpp11",
+    "crayon",
+    "curl",
+    "DBI",
+    "DelayedArray",
+    "fastmap",
+    "formatR",
+    "futile.logger",
+    "futile.options",
+    "generics",
+    "GenomeInfoDb",
+    "GenomicAlignments",
+    "GenomicFeatures",
+    "GenomicRanges",
+    "glue",
+    "httr",
+    "IRanges",
+    "jsonlite",
+    "KEGGREST",
+    "lambda.r",
+    "lattice",
+    "lifecycle",
+    "Matrix",
+    "MatrixGenerics",
+    "matrixStats",
+    "memoise",
+    "mime",
+    "openssl",
+    "png",
+    "R6",
+    "RCurl",
+    "restfulr",
+    "Rhtslib",
+    "rjson",
+    "rlang",
+    "Rsamtools",
+    "RSQLite",
+    "rtracklayer",
+    "S4Arrays",
+    "S4Vectors",
+    "Seqinfo",
+    "snow",
+    "SparseArray",
+    "SummarizedExperiment",
+    "sys",
+    "UCSC.utils",
+    "VariantAnnotation",
+    "vctrs",
+    "XML",
+    "XVector",
+    "yaml"
+  ],
+  "_vignettes": [
+    {
+      "source": "WithinHostExperiment.Rmd",
+      "filename": "WithinHostExperiment.html",
+      "title": "Introduction to WithinHostExperiment",
+      "author": "Cuiwei Gao",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Introduction",
+        "What an iSNV is",
+        "What this package is for",
+        "What this package does not do",
+        "Relationship to existing tools",
+        "Why Bioconductor",
+        "A warning about the example numbers",
+        "Installation",
+        "Quick start",
+        "The WithinHostExperiment object",
+        "The standard assays",
+        "The row ranges",
+        "The sample table",
+        "The first added slot: qcLog",
+        "The second added slot: qcFilters",
+        "What subsetting and combining do to the two slots",
+        "What the validity method enforces",
+        "Converting to other containers",
+        "Importing calls",
+        "From VCF files",
+        "From a VCF already read into R",
+        "From an iVar table",
+        "Quality control",
+        "Describing a filter",
+        "Applying a filter",
+        "Summarising quality per sample",
+        "Extracting the calls that passed",
+        "Technology-specific defaults",
+        "Replicate-aware quality control",
+        "Judging replicates against a sampling model",
+        "Where the overdispersion comes from",
+        "Calls reported by one replicate",
+        "Flags that gather",
+        "What the two rules do to measured data",
+        "Masking primer sites",
+        "Strand bias",
+        "Detecting cross-contamination",
+        "Putting the steps together",
+        "Annotation",
+        "Labelling sites with genes",
+        "Codon and amino acid consequences",
+        "Diversity",
+        "How much variation a host carries",
+        "Checking an estimate for plausibility",
+        "Modelling diversity across samples",
+        "Site frequency spectrum",
+        "Building a spectrum",
+        "Correcting for what could not be seen",
+        "Comparing two spectra",
+        "Neutrality and selection",
+        "Neutrality statistics from the object",
+        "Statistics from a spectrum, including Fay and Wu's H",
+        "Within-host pN/pS",
+        "Consensus sequences for between-host comparison",
+        "Selection coefficients from a trajectory",
+        "Transmission",
+        "Finding the pairs",
+        "Counting shared variants",
+        "A quick bottleneck estimate",
+        "Estimators that model depth",
+        "Exporting for other tools",
+        "Longitudinal data",
+        "Tracking frequencies over time",
+        "Detecting emerging variants",
+        "Flagging temporally inconsistent sites",
+        "Several callers",
+        "Building a consensus call set",
+        "Measuring agreement between callers",
+        "Statistics",
+        "Visualisation",
+        "The frequency spectrum of an object",
+        "Donor against recipient",
+        "A quality-control dashboard",
+        "A spectrum object",
+        "A trajectory",
+        "A worked example on real data",
+        "The data",
+        "Recording the genome length",
+        "Quality control and diversity",
+        "Checking the magnitudes",
+        "The replicates",
+        "Other pathogens",
+        "Influenza A",
+        "HIV-1",
+        "Mycobacterium tuberculosis",
+        "Neutrality statistics across the three",
+        "Large call sets",
+        "Troubleshooting: from import to quality-control flags",
+        "Reading files",
+        "The sampling rule",
+        "Ranges that do not match the sites",
+        "Reading the result",
+        "Handing results to other packages",
+        "Scope and limitations",
+        "Glossary",
+        "References",
+        "Session information"
+      ],
+      "created": "2026-03-30 09:42:47",
+      "modified": "2026-12-05 12:56:52",
+      "commits": 34
+    }
+  ],
+  "_score": 4.6020599913279625,
+  "_indexed": true,
+  "_nocasepkg": "withinhostexperiment",
+  "_universes": [
+    "bioc",
+    "cuiweig"
+  ],
+  "_previous": "1.1.2",
+  "_binaries": [
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:58:00.000Z",
+      "distro": "resolute",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/dcb763cee0a2e7b9855b36c88c345343e7eb48625582f461d495a274a6b7ab84",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:56:59.000Z",
+      "distro": "resolute",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/70846728dd6218124b62a00a35ee2ca0951f91b8aeff3d6763a42259b54d8024",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:55:38.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/13759093a618a1db9da807ab227b6486074842cc5b22e971cbcd98a786512bd3",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:55:19.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/3910b8a0b5fdc9b2e0f987ee85b46b7b3542bbf4a911a2984fdb31c25315a5aa",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:56:19.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/7086e8ee5eb15ad176fa3bebde9ab6fa365619774da37e0912087286ac47d3aa",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:55:03.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/2b4e074f1344d2236fa3059b8fb714f6a3d072e29844d7f591cb3d9ec3aafd3f",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:55:13.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/a501201d97cb217c17ba274004d116da16ff1a686bc8c4ee65eee5ec6b2c69a7",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.1.3",
+      "date": "2026-12-05T21:54:57.000Z",
+      "commit": "4ffb4a0cf16b7eb27e404cadb35fc4cf0eabec9e",
+      "fileid": "https://r2.ropensci.org/d14ac59cab652a66fb1310d4af2cc301de62ec0d07d5b56b649c3061d1aa0886",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47573234329"
+    }
+  ]
+}
