@@ -1,0 +1,651 @@
+{
+  "_id": "6b178a954fb805f8d83b8432",
+  "Package": "scFastDE",
+  "Type": "Package",
+  "Title": "Fast Donor-Weighted Pseudo-Bulk Differential Expression for\nscRNA-seq",
+  "Version": "1.1.1",
+  "Authors@R": "c(\nperson(\"Subhadip\", \"Jana\", role = c(\"aut\", \"cre\"),\nemail = \"subhadipjana1409@gmail.com\",\ncomment = c(ORCID = \"0009-0003-7860-2853\")))",
+  "Description": "scFastDE provides fast, donor-weighted pseudo-bulk\ndifferential expression analysis for multi-donor single-cell\nRNA-seq experiments. Unlike existing tools that loop over genes\nserially, scFastDE uses vectorised sparse matrix operations\nacross all genes simultaneously, achieving 10-50x speed gains\non large datasets. Donors are weighted by the square root of\ntheir cell count, giving principled influence to\nwell-represented donors without discarding donors with few\ncells. Paired experimental designs (same donors in multiple\nconditions) are automatically detected; pseudo-bulk is then\naggregated per donor-condition pair and a blocking model\naccounts for inter-donor variation. A sparse pseudo-bulk guard\nautomatically handles cell types where some donors fall below a\nminimum cell threshold. All functions operate natively on\nSingleCellExperiment objects.",
+  "License": "MIT + file LICENSE",
+  "URL": "https://github.com/SubhadipJana1409/scFastDE",
+  "BugReports": "https://github.com/SubhadipJana1409/scFastDE/issues",
+  "biocViews": "SingleCell, DifferentialExpression, StatisticalMethod,\nTranscriptomics, GeneExpression, Sequencing, ATACSeq,\nCellBasedAssays, WorkflowStep",
+  "Encoding": "UTF-8",
+  "VignetteBuilder": "knitr",
+  "Config/testthat/edition": "3",
+  "Config/roxygen2/version": "8.0.0",
+  "Config/pak/sysreqs": "zlib1g-dev",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-07 15:32:04 UTC",
+  "RemoteUrl": "https://github.com/bioc/scFastDE",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+  "NeedsCompilation": "no",
+  "Packaged": {
+    "Date": "2026-12-08 04:33:33 UTC",
+    "User": "root"
+  },
+  "Author": "Subhadip Jana [aut, cre] (ORCID:\n<https://orcid.org/0009-0003-7860-2853>)",
+  "Maintainer": "Subhadip Jana <subhadipjana1409@gmail.com>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "scFastDE_1.1.1.tar.gz",
+  "_fileid": "https://r2.ropensci.org/eba9ab08b43e34d59f28b4c222a5a3ba7ceffb2239016065548d69825b82475d",
+  "_filesize": 396151,
+  "_sha256": "eba9ab08b43e34d59f28b4c222a5a3ba7ceffb2239016065548d69825b82475d",
+  "_expires": "2027-03-18T04:41:55.000Z",
+  "_created": "2026-12-08T04:33:33.000Z",
+  "_published": "2026-12-08T04:41:57.294Z",
+  "_upstream": "https://github.com/bioc/scFastDE",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Subhadip Jana",
+    "email": "subhadipjana1409@gmail.com",
+    "login": "subhadipjana1409",
+    "linkedin": "in/subhadip-jana1409",
+    "orcid": "0009-0003-7860-2853",
+    "description": "",
+    "uuid": 62672225
+  },
+  "_jobs": [
+    {
+      "job": 147211639715,
+      "time": 216,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "NOTE",
+      "artifact": "16135543510"
+    },
+    {
+      "job": 147211639804,
+      "time": 375,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "16135977365"
+    },
+    {
+      "job": 147211639629,
+      "time": 336,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16135283153"
+    },
+    {
+      "job": 147211639723,
+      "time": 261,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "16135781555"
+    },
+    {
+      "job": 147211639651,
+      "time": 251,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16135481827"
+    },
+    {
+      "job": 147209821253,
+      "time": 251,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16135468060"
+    },
+    {
+      "job": 147211639534,
+      "time": 111,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "OK",
+      "artifact": "16136220383"
+    },
+    {
+      "job": 147211639735,
+      "time": 449,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "16135858151"
+    },
+    {
+      "job": 147211639758,
+      "time": 368,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "16135597270"
+    },
+    {
+      "job": 147211639754,
+      "time": 397,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16134548972"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 0,
+    "note": 3
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334",
+  "_commit": {
+    "id": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+    "author": "SubhadipJana1409 <subhadipjana0914@gmail.com>",
+    "committer": "SubhadipJana1409 <subhadipjana0914@gmail.com>",
+    "message": "chore: align with Bioconductor 3.25 devel version line (1.1.1)\n\n- Version 0.99.x -> 1.1.1: the package is accepted; the 3.24 release\n  carries 1.0.0 and Bioconductor bumped the devel branch to 1.1.0. This\n  is the next devel patch.\n- Depends: R (>= 4.6.0) kept, matching the official devel tarball\n  (Bioconductor did not raise the R requirement).\n- Normalize committed CRLF line endings from the Windows transfer to LF\n  and add .gitattributes (* text=auto eol=lf).\n- Ignore pkgdown site output (docs/).\n\nVerified: R CMD INSTALL + load under R 4.7 devel.\n",
+    "time": 1796657524
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "R",
+      "version": ">= 4.5.0",
+      "role": "Depends"
+    },
+    {
+      "package": "SingleCellExperiment",
+      "role": "Imports"
+    },
+    {
+      "package": "SummarizedExperiment",
+      "role": "Imports"
+    },
+    {
+      "package": "S4Vectors",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocParallel",
+      "role": "Imports"
+    },
+    {
+      "package": "Matrix",
+      "role": "Imports"
+    },
+    {
+      "package": "limma",
+      "role": "Imports"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "stats",
+      "role": "Imports"
+    },
+    {
+      "package": "ggplot2",
+      "role": "Imports"
+    },
+    {
+      "package": "rlang",
+      "role": "Imports"
+    },
+    {
+      "package": "utils",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocStyle",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "version": ">= 3.0.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "scuttle",
+      "role": "Suggests"
+    },
+    {
+      "package": "withr",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-13",
+      "n": 50
+    },
+    {
+      "week": "2026-14",
+      "n": 3
+    },
+    {
+      "week": "2026-15",
+      "n": 1
+    },
+    {
+      "week": "2026-18",
+      "n": 7
+    },
+    {
+      "week": "2026-19",
+      "n": 2
+    },
+    {
+      "week": "2026-20",
+      "n": 1
+    },
+    {
+      "week": "2026-23",
+      "n": 1
+    },
+    {
+      "week": "2026-48",
+      "n": 2
+    },
+    {
+      "week": "2026-50",
+      "n": 2
+    }
+  ],
+  "_tags": [],
+  "_bioc": [
+    {
+      "branch": "devel",
+      "version": "1.1.0",
+      "bioc": "3.25",
+      "repository": "bioc",
+      "r": "4.7.0"
+    },
+    {
+      "branch": "release",
+      "version": "1.0.0",
+      "bioc": "3.24",
+      "repository": "bioc",
+      "r": "4.6.0"
+    }
+  ],
+  "_topics": [
+    "singlecell",
+    "differentialexpression",
+    "statisticalmethod",
+    "transcriptomics",
+    "geneexpression",
+    "sequencing",
+    "atacseq",
+    "cellbasedassays",
+    "workflowstep"
+  ],
+  "_stars": 2,
+  "_contributors": [
+    {
+      "user": "subhadipjana1409",
+      "count": 67,
+      "uuid": 62672225
+    },
+    {
+      "user": "jwokaty",
+      "count": 2,
+      "uuid": 1744257
+    }
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 492,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 138,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/scFastDE"
+  },
+  "_devurl": "https://github.com/subhadipjana1409/scfastde",
+  "_searchresults": 4,
+  "_abi": {
+    "exports": [
+      {
+        "key": "scFastDE::FDEResult",
+        "hash": "09e15204270e75fb"
+      },
+      {
+        "key": "scFastDE::generic:deTable",
+        "hash": "ebe2ea483072d88a"
+      },
+      {
+        "key": "scFastDE::generic:donorWeights",
+        "hash": "cf3d419ecb0aea75"
+      },
+      {
+        "key": "scFastDE::generic:pseudobulk",
+        "hash": "c90103d2a86c1f83"
+      }
+    ],
+    "imports": [
+      {
+        "key": "S4Vectors::generic:params",
+        "hash": "ab66e579565e1cd1"
+      }
+    ]
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/readme.html",
+    "extra/readme.md",
+    "extra/scFastDE.html",
+    "LICENSE"
+  ],
+  "_homeurl": "https://github.com/subhadipjana1409/scfastde",
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Subhadip Jana",
+      "email": "subhadipjana1409@gmail.com",
+      "orcid": "0009-0003-7860-2853",
+      "role": [
+        "aut",
+        "cre"
+      ]
+    }
+  ],
+  "_exports": [
+    "deTable",
+    "donorWeights",
+    "fastDE",
+    "fastPseudobulk",
+    "FDEResult",
+    "filterSparseDonors",
+    "params",
+    "plotDEResults",
+    "pseudobulk",
+    "show"
+  ],
+  "_help": [
+    {
+      "page": "scFastDE-package",
+      "title": "scFastDE: Fast Donor-Weighted Pseudo-Bulk DE for scRNA-seq",
+      "topics": [
+        "scFastDE-package",
+        "scFastDE"
+      ]
+    },
+    {
+      "page": "deTable",
+      "title": "Accessor for DE table in a FDEResult",
+      "topics": [
+        "deTable",
+        "deTable,FDEResult-method"
+      ]
+    },
+    {
+      "page": "donorWeights",
+      "title": "Accessor for donor weights in a FDEResult",
+      "topics": [
+        "donorWeights",
+        "donorWeights,FDEResult-method"
+      ]
+    },
+    {
+      "page": "fastDE",
+      "title": "Fast Vectorised Differential Expression",
+      "topics": [
+        "fastDE"
+      ]
+    },
+    {
+      "page": "fastPseudobulk",
+      "title": "Build Donor-Weighted Pseudo-Bulk Profiles",
+      "topics": [
+        "fastPseudobulk"
+      ]
+    },
+    {
+      "page": "FDEResult",
+      "title": "Constructor for FDEResult",
+      "topics": [
+        "FDEResult"
+      ]
+    },
+    {
+      "page": "FDEResult-class",
+      "title": "FDEResult: Fast DE Result Container",
+      "topics": [
+        "FDEResult-class"
+      ]
+    },
+    {
+      "page": "filterSparseDonors",
+      "title": "Filter Donors with Too Few Cells per Cell Type",
+      "topics": [
+        "filterSparseDonors"
+      ]
+    },
+    {
+      "page": "params-FDEResult-method",
+      "title": "Accessor for analysis parameters in a FDEResult",
+      "topics": [
+        "params,FDEResult-method"
+      ]
+    },
+    {
+      "page": "plotDEResults",
+      "title": "Volcano Plot of Differential Expression Results",
+      "topics": [
+        "plotDEResults"
+      ]
+    },
+    {
+      "page": "pseudobulk",
+      "title": "Accessor for pseudo-bulk matrix in a FDEResult",
+      "topics": [
+        "pseudobulk",
+        "pseudobulk,FDEResult-method"
+      ]
+    },
+    {
+      "page": "show-FDEResult-method",
+      "title": "Show method for FDEResult",
+      "topics": [
+        "show,FDEResult-method"
+      ]
+    }
+  ],
+  "_readme": "https://github.com/bioc/scFastDE/raw/HEAD/README.md",
+  "_rundeps": [
+    "abind",
+    "BH",
+    "Biobase",
+    "BiocGenerics",
+    "BiocParallel",
+    "cli",
+    "codetools",
+    "cpp11",
+    "DelayedArray",
+    "farver",
+    "formatR",
+    "futile.logger",
+    "futile.options",
+    "generics",
+    "GenomicRanges",
+    "ggplot2",
+    "glue",
+    "gtable",
+    "IRanges",
+    "isoband",
+    "labeling",
+    "lambda.r",
+    "lattice",
+    "lifecycle",
+    "limma",
+    "Matrix",
+    "MatrixGenerics",
+    "matrixStats",
+    "R6",
+    "RColorBrewer",
+    "rlang",
+    "S4Arrays",
+    "S4Vectors",
+    "S7",
+    "scales",
+    "Seqinfo",
+    "SingleCellExperiment",
+    "snow",
+    "SparseArray",
+    "statmod",
+    "SummarizedExperiment",
+    "vctrs",
+    "viridisLite",
+    "withr",
+    "XVector"
+  ],
+  "_vignettes": [
+    {
+      "source": "scFastDE_workflow.Rmd",
+      "filename": "scFastDE_workflow.html",
+      "title": "Fast donor-weighted DE for multi-donor scRNA-seq with scFastDE",
+      "author": "Subhadip Jana",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Introduction",
+        "Installation",
+        "Quick start: unpaired design",
+        "Step 1: Filter sparse donors",
+        "Step 2: Inspect pseudo-bulk profiles",
+        "Step 3: Run differential expression",
+        "Step 4: Visualise results",
+        "The donor weighting advantage",
+        "Paired design support",
+        "Simulated paired design",
+        "Pseudo-bulk by donor \u00d7 condition",
+        "Running fastDE on paired data",
+        "Why paired design matters",
+        "Session information"
+      ],
+      "created": "2026-03-27 12:43:39",
+      "modified": "2026-03-27 19:18:43",
+      "commits": 3
+    }
+  ],
+  "_score": 4.954242509439325,
+  "_indexed": true,
+  "_nocasepkg": "scfastde",
+  "_universes": [
+    "bioc",
+    "subhadipjana1409"
+  ],
+  "_previous": "1.1.0",
+  "_binaries": [
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:37:50.000Z",
+      "distro": "resolute",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/c96b4f844fa038aee212aa805c7677731940b5bd69b21004d50c2fb01af20e2f",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:37:22.000Z",
+      "distro": "resolute",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/3dbc929401b78594273883a2d21f4de3f687e7a8cd7967548a1486c1b8dd6ad9",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:36:57.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/e563a19ff13b4f1ca5e9394f8a7dd0faa2485fe0f9472a00a3796263284b23fa",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:36:46.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/3e12bd8db2c31c4d80e5248ab0c494e4b0d85eb8a839bda88628c7eacbc0fff9",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:35:53.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/1dbdd98646167c9250ab9375c9a13af42c33b0d71fd12c4f988b4556ea6f0d5e",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:39:01.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/be3803273f4da68b8e1141fabe88ab96ed642ed5bce239d9a3829fd40fd3a0ee",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:38:07.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/24d69d9dbafd74d9485d378f73de9c5779458cd2303d06a7a73bb04c68accc80",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.1.1",
+      "date": "2026-12-08T04:38:28.000Z",
+      "commit": "6dd51bcd9760dcbeb26be397997967ccafb19984",
+      "fileid": "https://r2.ropensci.org/6294fe6c040603eee44196f5209da8dec3eeaf2d74aaa10a61a577524f69cfef",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47986969334"
+    }
+  ]
+}
