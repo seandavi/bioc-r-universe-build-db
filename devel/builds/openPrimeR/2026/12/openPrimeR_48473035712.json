@@ -1,0 +1,1488 @@
+{
+  "_id": "6b1a3123b4261f79811e247e",
+  "Package": "openPrimeR",
+  "Title": "Multiplex PCR Primer Design and Analysis",
+  "Version": "1.99.0",
+  "Authors@R": "c(person(\"Matthias\", \"Heiter\", \nemail = \"matthias-doering@gmx.de\",\nrole = c(\"aut\", \"cre\")),\nperson(\"Nico\", \"Pfeifer\",\nemail = \"pfeifer@informatik.uni-tuebingen.de\",\nrole = c(\"aut\")),\nperson(\"Christoph\", \"Kreer\", email = \"christoph.kreer@uk-koeln.de\",\nrole = c(\"ctb\")),\nperson(\"Whitehead Institute for Biomedical Research\",\nrole = c(\"cph\"),\ncomment = \"Primer3 code in src/primer3\"),\nperson(\"Steve\", \"Rozen\", role = c(\"cph\"),\ncomment = \"Primer3 code in src/primer3\"),\nperson(\"Helen\", \"Skaletsky\", role = c(\"cph\"),\ncomment = \"Primer3 code in src/primer3\"),\nperson(\"Andreas\", \"Untergasser\", role = c(\"cph\"),\ncomment = \"Primer3 code in src/primer3\")\n)",
+  "Copyright": "src/primer3 is part of Primer3, see tools/primer3/README.md\nand the headers of its files; the rest belongs to the authors",
+  "Description": "Designs and checks a single multiplex PCR primer set that\namplifies many divergent templates in one reaction, for example\nthe V genes of an antibody repertoire. Existing primer sets are\nevaluated and new ones designed under the conditions of the\nreaction. Each primer is scored for how well it binds each\ntemplate, degenerate bases are allowed, the amino acids of the\nregion to express are kept, and primer dimers and unwanted\nproducts are repaired. For every template that is not covered\nthe package reports why. Antibody primer sets designed with\nopenPrimeR v1 were tested experimentally (Kreer et al. 2020\n<doi:10.1016/j.jim.2020.112752>). The computations run in a C++\ncore that is part of the package.",
+  "License": "GPL-2",
+  "Encoding": "UTF-8",
+  "SystemRequirements": "C++20, optional: MAFFT (>= 7.305) for alignments,\nPandoc (>= 1.12.3) for PDF reports",
+  "biocViews": "Software, Technology, Coverage, MultipleComparison",
+  "VignetteBuilder": "knitr",
+  "Collate": "'templates.R' 'primers.R' 'IO.R' 'IO_view.R' 'RcppExports.R'\n'ambiguity.R' 'binding_regions.R' 'candidates.R'\n'check_stop_codons.R' 'check_templates.R' 'coding.R'\n'con_annealing_temperature.R' 'con_dimerization.R'\n'con_melting_temperature.R' 'con_primer_coverage.R'\n'con_primer_secondary_structures.R' 'config.R' 'conservation.R'\n'constraints.R' 'constraints_eval.R' 'core.R' 'coverage_core.R'\n'data_frames.R' 'deprecated.R' 'design_greedy.R'\n'design_native.R' 'design_native_report.R'\n'design_off_target.R' 'design_wizard.R' 'docs.R' 'errors.R'\n'evaluation.R' 'filters.R' 'helper_functions.R'\n'initialize_primers.R' 'off_target.R' 'optimization_algo.R'\n'penalty.R' 'plots_comparison.R' 'settings.R'\n'plots_constraints.R' 'plots_coverage.R'\n'plots_coverage_deprecated.R' 'primer_significance.R'\n'primers_io.R' 'property_store.R' 'region_ranking.R'\n'regions_table.R' 'result_docs.R' 'results.R'\n'settings_accessors.R' 'startApp.R' 'subset_selection.R'\n'templates_leaders.R' 'templates_regions.R' 'update_objects.R'\n'zzz.R'",
+  "Config/roxygen2/version": "8.1.2",
+  "Config/pak/sysreqs": "libxml2-dev zlib1g-dev",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-09 20:18:34 UTC",
+  "RemoteUrl": "https://github.com/bioc/openPrimeR",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+  "NeedsCompilation": "yes",
+  "Packaged": {
+    "Date": "2026-12-10 04:40:42 UTC",
+    "User": "root"
+  },
+  "Author": "Matthias Heiter [aut, cre],\nNico Pfeifer [aut],\nChristoph Kreer [ctb],\nWhitehead Institute for Biomedical Research [cph] (Primer3 code in\nsrc/primer3),\nSteve Rozen [cph] (Primer3 code in src/primer3),\nHelen Skaletsky [cph] (Primer3 code in src/primer3),\nAndreas Untergasser [cph] (Primer3 code in src/primer3)",
+  "Maintainer": "Matthias Heiter <matthias-doering@gmx.de>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "openPrimeR_1.99.0.tar.gz",
+  "_fileid": "https://r2.ropensci.org/827483eb84ecb3f39a0efb1a17fde731a3f749ca2e1ba4ddf5d9d51a05ce6686",
+  "_filesize": 2532137,
+  "_sha256": "827483eb84ecb3f39a0efb1a17fde731a3f749ca2e1ba4ddf5d9d51a05ce6686",
+  "_expires": "2027-03-20T04:57:05.000Z",
+  "_created": "2026-12-10T04:40:42.000Z",
+  "_published": "2026-12-10T04:57:07.756Z",
+  "_upstream": "https://github.com/bioc/openPrimeR",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Matthias Heiter",
+    "email": "matthias-doering@gmx.de",
+    "login": "mattheiter",
+    "description": "Data Scientist and AI-Architect with a Bioinformatics Background",
+    "uuid": 25709555
+  },
+  "_jobs": [
+    {
+      "job": 148904867148,
+      "time": 257,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "WARNING",
+      "artifact": "16367276706"
+    },
+    {
+      "job": 148904867234,
+      "time": 325,
+      "config": "linux-devel-arm64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "16366604123"
+    },
+    {
+      "job": 148904867280,
+      "time": 396,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "16366703310"
+    },
+    {
+      "job": 148904867294,
+      "time": 345,
+      "config": "linux-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16368110425"
+    },
+    {
+      "job": 148904867252,
+      "time": 400,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16368325122"
+    },
+    {
+      "job": 148904867195,
+      "time": 411,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "16367271950"
+    },
+    {
+      "job": 148904867333,
+      "time": 685,
+      "config": "macos-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "16367968100"
+    },
+    {
+      "job": 148904867238,
+      "time": 402,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16366269786"
+    },
+    {
+      "job": 148904867179,
+      "time": 857,
+      "config": "macos-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16367509656"
+    },
+    {
+      "job": 148901886703,
+      "time": 425,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "16367785863"
+    },
+    {
+      "job": 148904867170,
+      "time": 217,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "FAIL",
+      "artifact": ""
+    },
+    {
+      "job": 148904867329,
+      "time": 642,
+      "config": "windows-devel-arm64",
+      "r": "4.7.0",
+      "check": "ERROR",
+      "artifact": "16366768612"
+    },
+    {
+      "job": 148904867319,
+      "time": 490,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "ERROR",
+      "artifact": "16367962550"
+    },
+    {
+      "job": 148904867392,
+      "time": 402,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "ERROR",
+      "artifact": "16366393678"
+    },
+    {
+      "job": 148904867408,
+      "time": 648,
+      "config": "windows-release-arm64",
+      "r": "4.6.2",
+      "check": "ERROR",
+      "artifact": "16367367056"
+    },
+    {
+      "job": 148904867404,
+      "time": 392,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "ERROR",
+      "artifact": "16366189898"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 1,
+    "note": 18
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712",
+  "_commit": {
+    "id": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+    "author": "Matthias Doering <matthias-doering@gmx.de>",
+    "committer": "Matthias Doering <matthias-doering@gmx.de>",
+    "message": "fix latex outputs for reporting\n",
+    "time": 1796847514
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "R",
+      "version": ">= 4.5.0",
+      "role": "Depends"
+    },
+    {
+      "package": "Rcpp",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "Rcpp",
+      "version": ">= 1.1.0",
+      "role": "Imports"
+    },
+    {
+      "package": "Biostrings",
+      "version": ">= 2.38.4",
+      "role": "Imports"
+    },
+    {
+      "package": "IRanges",
+      "version": ">= 2.4.8",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocGenerics",
+      "version": ">= 0.16.1",
+      "role": "Imports"
+    },
+    {
+      "package": "XML",
+      "version": ">= 3.98-1.4",
+      "role": "Imports"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "stats",
+      "role": "Imports"
+    },
+    {
+      "package": "utils",
+      "role": "Imports"
+    },
+    {
+      "package": "grDevices",
+      "role": "Imports"
+    },
+    {
+      "package": "parallel",
+      "role": "Imports"
+    },
+    {
+      "package": "ggplot2",
+      "version": ">= 3.4.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "scales",
+      "role": "Suggests"
+    },
+    {
+      "package": "RColorBrewer",
+      "role": "Suggests"
+    },
+    {
+      "package": "openxlsx",
+      "role": "Suggests"
+    },
+    {
+      "package": "ape",
+      "role": "Suggests"
+    },
+    {
+      "package": "seqinr",
+      "role": "Suggests"
+    },
+    {
+      "package": "pwalign",
+      "role": "Suggests"
+    },
+    {
+      "package": "grid",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "version": ">= 1.0.2",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "version": ">= 1.13",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "version": ">= 1.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "devtools",
+      "version": ">= 1.12.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "doParallel",
+      "version": ">= 1.0.10",
+      "role": "Suggests"
+    },
+    {
+      "package": "pander",
+      "version": ">= 0.6.0",
+      "role": "Suggests"
+    },
+    {
+      "package": "learnr",
+      "version": ">= 0.9",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-49",
+      "n": 73
+    },
+    {
+      "week": "2026-50",
+      "n": 99
+    }
+  ],
+  "_tags": [],
+  "_bioc": [
+    {
+      "branch": "devel",
+      "version": "1.37.2",
+      "bioc": "3.25",
+      "repository": "bioc",
+      "r": "4.7.0"
+    },
+    {
+      "branch": "release",
+      "version": "1.36.1",
+      "bioc": "3.24",
+      "repository": "bioc",
+      "r": "4.6.0"
+    }
+  ],
+  "_topics": [
+    "software",
+    "technology",
+    "coverage",
+    "multiplecomparison",
+    "cpp"
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 492,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 736,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/openPrimeR"
+  },
+  "_mentions": 1,
+  "_searchresults": 26,
+  "_abi": {
+    "exports": [
+      {
+        "key": "openPrimeR::AbstractConstraintSettings",
+        "hash": "1d635743a508a6cc"
+      },
+      {
+        "key": "openPrimeR::ConstraintOptions",
+        "hash": "3b53dbf1d521f778"
+      },
+      {
+        "key": "openPrimeR::ConstraintSettings",
+        "hash": "f28be76e3e021831"
+      },
+      {
+        "key": "openPrimeR::CoverageConstraints",
+        "hash": "acf5b893a57428d6"
+      },
+      {
+        "key": "openPrimeR::DesignSettings",
+        "hash": "ee1d786c5f6e17b7"
+      },
+      {
+        "key": "openPrimeR::PCR_Conditions",
+        "hash": "15489f24a7993ef1"
+      },
+      {
+        "key": "openPrimeR::Primers",
+        "hash": "2b5635898799c3fd"
+      },
+      {
+        "key": "openPrimeR::Templates",
+        "hash": "f349347793056f3e"
+      },
+      {
+        "key": "openPrimeR::generic:PCR",
+        "hash": "9c500df072783e1a"
+      },
+      {
+        "key": "openPrimeR::generic:PCR<-",
+        "hash": "75acddac3980761f"
+      },
+      {
+        "key": "openPrimeR::generic:conOptions",
+        "hash": "cca00245c1b85f87"
+      },
+      {
+        "key": "openPrimeR::generic:conOptions<-",
+        "hash": "f87f3833d5d854d6"
+      },
+      {
+        "key": "openPrimeR::generic:constraintLimits",
+        "hash": "d65682e5bda2bf79"
+      },
+      {
+        "key": "openPrimeR::generic:constraintLimits<-",
+        "hash": "834e76914a05ed57"
+      },
+      {
+        "key": "openPrimeR::generic:constraints",
+        "hash": "5b08f9728ff07dc0"
+      },
+      {
+        "key": "openPrimeR::generic:constraints<-",
+        "hash": "cd7e1f3de2c022aa"
+      },
+      {
+        "key": "openPrimeR::generic:create_report",
+        "hash": "f0c42036139199ee"
+      },
+      {
+        "key": "openPrimeR::generic:cvg_constraints",
+        "hash": "300ebe42c9a698dd"
+      },
+      {
+        "key": "openPrimeR::generic:cvg_constraints<-",
+        "hash": "0f0a107dfa980fe8"
+      },
+      {
+        "key": "openPrimeR::generic:filterLimits",
+        "hash": "694f9c48afb74cb6"
+      },
+      {
+        "key": "openPrimeR::generic:filters",
+        "hash": "085ba33dcd29f94d"
+      },
+      {
+        "key": "openPrimeR::generic:get_cvg_stats",
+        "hash": "e7e5683c035ddf97"
+      },
+      {
+        "key": "openPrimeR::generic:opti",
+        "hash": "d8414e5a7d3a762e"
+      },
+      {
+        "key": "openPrimeR::generic:optiLimits",
+        "hash": "75a93bcfa370ed5b"
+      },
+      {
+        "key": "openPrimeR::generic:plot_constraint",
+        "hash": "de9b88ce24d803da"
+      },
+      {
+        "key": "openPrimeR::generic:plot_constraint_deviation",
+        "hash": "ba96f9a038324e50"
+      },
+      {
+        "key": "openPrimeR::generic:plot_constraint_fulfillment",
+        "hash": "74b085f5b236462b"
+      },
+      {
+        "key": "openPrimeR::generic:plot_cvg_constraints",
+        "hash": "c76d756f1f0157bb"
+      },
+      {
+        "key": "openPrimeR::generic:plot_primer_binding_regions",
+        "hash": "d28d1fe850394910"
+      },
+      {
+        "key": "openPrimeR::generic:plot_primer_cvg",
+        "hash": "216906ecc5d25072"
+      },
+      {
+        "key": "openPrimeR::generic:plot_template_cvg",
+        "hash": "15efaf9e365e02d7"
+      }
+    ],
+    "imports": [
+      {
+        "key": "BiocGenerics::generic:updateObject",
+        "hash": "2ce9a5b3171bccbf"
+      },
+      {
+        "key": "Rcpp::Rcpp_precious_preserve()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "Rcpp::Rcpp_precious_remove()",
+        "hash": "63d26947ba7e1377"
+      },
+      {
+        "key": "Rcpp::dataptr()",
+        "hash": "54e69ad2e6668c83"
+      },
+      {
+        "key": "Rcpp::demangle()",
+        "hash": "b0cfd6754c5ebc4e"
+      },
+      {
+        "key": "Rcpp::rcpp_get_stack_trace()",
+        "hash": "c684a9bbe15cdc52"
+      },
+      {
+        "key": "Rcpp::rcpp_set_stack_trace()",
+        "hash": "33a97ea62b293da6"
+      }
+    ]
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/openPrimeR.html",
+    "extra/readme.html",
+    "extra/readme.md"
+  ],
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Matthias Heiter",
+      "email": "matthias-doering@gmx.de",
+      "role": [
+        "aut",
+        "cre"
+      ]
+    },
+    {
+      "name": "Nico Pfeifer",
+      "email": "pfeifer@informatik.uni-tuebingen.de",
+      "role": [
+        "aut"
+      ]
+    },
+    {
+      "name": "Christoph Kreer",
+      "email": "christoph.kreer@uk-koeln.de",
+      "role": [
+        "ctb"
+      ]
+    },
+    {
+      "name": "Whitehead Institute for Biomedical Research",
+      "role": [
+        "cph"
+      ]
+    },
+    {
+      "name": "Steve Rozen",
+      "role": [
+        "cph"
+      ]
+    },
+    {
+      "name": "Helen Skaletsky",
+      "role": [
+        "cph"
+      ]
+    },
+    {
+      "name": "Andreas Untergasser",
+      "role": [
+        "cph"
+      ]
+    }
+  ],
+  "_exports": [
+    "adjust_binding_regions",
+    "assign_binding_regions",
+    "binding_events",
+    "cbind2",
+    "check_constraints",
+    "check_restriction_sites",
+    "check_templates",
+    "conOptions",
+    "conOptions<-",
+    "constraint_values",
+    "constraintLimits",
+    "constraintLimits<-",
+    "ConstraintOptions",
+    "constraints",
+    "constraints<-",
+    "ConstraintSettings",
+    "CoverageConstraints",
+    "create_coverage_xls",
+    "create_report",
+    "cvg_constraints",
+    "cvg_constraints<-",
+    "design_primers",
+    "design_summary",
+    "design_wizard",
+    "evaluate_set",
+    "evaluation",
+    "filter_primers",
+    "get_comparison_table",
+    "get_cvg_ratio",
+    "get_cvg_stats",
+    "get_cvg_stats_primer",
+    "get_initial_primers",
+    "locate_anchor",
+    "parallel_setup",
+    "PCR",
+    "PCR_Conditions",
+    "PCR<-",
+    "plot_conservation",
+    "plot_constraint",
+    "plot_constraint_deviation",
+    "plot_constraint_fulfillment",
+    "plot_cvg_constraints",
+    "plot_cvg_vs_set_size",
+    "plot_penalty_vs_set_size",
+    "plot_primer",
+    "plot_primer_binding_regions",
+    "plot_primer_cvg",
+    "plot_primer_subsets",
+    "plot_template_cvg",
+    "primer_coverage",
+    "primer_significance",
+    "Primers",
+    "rbind2",
+    "read_primers",
+    "read_settings",
+    "read_templates",
+    "reference_columns",
+    "regions_from_annotation",
+    "reset_config",
+    "result_tables",
+    "runTutorial",
+    "score_conservation",
+    "score_degen",
+    "score_primers",
+    "select_regions_by_conservation",
+    "set_summary",
+    "setup_wizard",
+    "show_config",
+    "subset_primer_set",
+    "suggest_binding_regions",
+    "template_coverage",
+    "Templates",
+    "uncovered",
+    "update_template_cvg",
+    "updateObject",
+    "v1_columns",
+    "validate_binding_regions",
+    "write_primers",
+    "write_settings",
+    "write_templates"
+  ],
+  "_datasets": [
+    {
+      "name": "primer.data",
+      "title": "Data Sets.",
+      "object": "Comparison",
+      "file": "Comparison.rda",
+      "class": [
+        "list"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": true
+    },
+    {
+      "name": "primer.data",
+      "title": "Data Sets.",
+      "object": "RefCoverage",
+      "file": "RefCoverage.rda",
+      "class": [
+        "list"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": true
+    },
+    {
+      "name": "primer.df",
+      "title": "Data Sets.",
+      "object": "Ippolito",
+      "file": "Ippolito.rda",
+      "class": [
+        "Primers"
+      ],
+      "fields": [
+        "Identifier",
+        "ID",
+        "Forward",
+        "Reverse",
+        "primer_length_fw",
+        "primer_length_rev",
+        "Direction",
+        "Degeneracy_fw",
+        "Degeneracy_rev",
+        "Run"
+      ],
+      "rows": 8,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "ref.data",
+      "title": "Data Sets.",
+      "object": "RefCoverage",
+      "file": "RefCoverage.rda",
+      "class": [
+        "data.frame"
+      ],
+      "fields": [
+        "Primer",
+        "Template",
+        "Experimental_Coverage"
+      ],
+      "rows": 940,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "settings",
+      "title": "Data Sets.",
+      "object": "Comparison",
+      "file": "Comparison.rda",
+      "class": [
+        "DesignSettings"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": false
+    },
+    {
+      "name": "settings",
+      "title": "Data Sets.",
+      "object": "Ippolito",
+      "file": "Ippolito.rda",
+      "class": [
+        "DesignSettings"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": false
+    },
+    {
+      "name": "template.data",
+      "title": "Data Sets.",
+      "object": "Comparison",
+      "file": "Comparison.rda",
+      "class": [
+        "list"
+      ],
+      "fields": [],
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "template.df",
+      "title": "Data Sets.",
+      "object": "Ippolito",
+      "file": "Ippolito.rda",
+      "class": [
+        "Templates"
+      ],
+      "fields": [
+        "ID",
+        "Header",
+        "Accession",
+        "Group",
+        "Species",
+        "Function",
+        "Identifier",
+        "Sequence_Length",
+        "Allowed_Start_fw",
+        "Allowed_End_fw",
+        "Allowed_Start_rev",
+        "Allowed_End_rev",
+        "Allowed_fw",
+        "Allowed_rev",
+        "Allowed_Start_fw_ali",
+        "Allowed_End_fw_ali",
+        "Allowed_Start_fw_initial",
+        "Allowed_End_fw_initial",
+        "Allowed_Start_fw_initial_ali",
+        "Allowed_End_fw_initial_ali",
+        "Allowed_Start_rev_ali",
+        "Allowed_End_rev_ali",
+        "Allowed_Start_rev_initial",
+        "Allowed_End_rev_initial",
+        "Allowed_Start_rev_initial_ali",
+        "Allowed_End_rev_initial_ali",
+        "Sequence",
+        "InputSequence",
+        "Run"
+      ],
+      "rows": 147,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "tiller.primer.df",
+      "title": "Data Sets.",
+      "object": "Tiller",
+      "file": "Tiller.rda",
+      "class": [
+        "Primers"
+      ],
+      "fields": [
+        "Identifier",
+        "ID",
+        "Forward",
+        "Reverse",
+        "primer_length_fw",
+        "primer_length_rev",
+        "Direction",
+        "Degeneracy_fw",
+        "Degeneracy_rev",
+        "Run"
+      ],
+      "rows": 4,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "tiller.settings",
+      "title": "Data Sets.",
+      "object": "Tiller",
+      "file": "Tiller.rda",
+      "class": [
+        "DesignSettings"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": false
+    },
+    {
+      "name": "tiller.template.df",
+      "title": "Data Sets.",
+      "object": "Tiller",
+      "file": "Tiller.rda",
+      "class": [
+        "Templates"
+      ],
+      "fields": [
+        "ID",
+        "Header",
+        "Accession",
+        "Group",
+        "Species",
+        "Function",
+        "Identifier",
+        "Sequence_Length",
+        "Allowed_Start_fw",
+        "Allowed_End_fw",
+        "Allowed_Start_rev",
+        "Allowed_End_rev",
+        "Allowed_fw",
+        "Allowed_rev",
+        "Allowed_Start_fw_ali",
+        "Allowed_End_fw_ali",
+        "Allowed_Start_fw_initial",
+        "Allowed_End_fw_initial",
+        "Allowed_Start_fw_initial_ali",
+        "Allowed_End_fw_initial_ali",
+        "Allowed_Start_rev_ali",
+        "Allowed_End_rev_ali",
+        "Allowed_Start_rev_initial",
+        "Allowed_End_rev_initial",
+        "Allowed_Start_rev_initial_ali",
+        "Allowed_End_rev_initial_ali",
+        "Sequence",
+        "InputSequence",
+        "Run"
+      ],
+      "rows": 147,
+      "table": true,
+      "tojson": true
+    }
+  ],
+  "_help": [
+    {
+      "page": "openPrimeR-package",
+      "title": "Multiplex PCR Primer Design and Analysis.",
+      "topics": [
+        "openPrimeR-package",
+        "openPrimeR"
+      ]
+    },
+    {
+      "page": "AnalysisStats",
+      "title": "Primer Analysis Statistics.",
+      "topics": [
+        "AnalysisStats",
+        "get_comparison_table",
+        "get_cvg_ratio",
+        "get_cvg_stats",
+        "get_cvg_stats_primer"
+      ]
+    },
+    {
+      "page": "check_templates",
+      "title": "Check the Templates",
+      "topics": [
+        "check_templates"
+      ]
+    },
+    {
+      "page": "Data",
+      "title": "Data Sets.",
+      "topics": [
+        "Data",
+        "feature.matrix",
+        "primer.data",
+        "primer.df",
+        "ref.data",
+        "RefCoverage",
+        "settings",
+        "template.data",
+        "template.df",
+        "Tiller",
+        "tiller.primer.df",
+        "tiller.settings",
+        "tiller.template.df"
+      ]
+    },
+    {
+      "page": "design_summary",
+      "title": "Summary of a Design",
+      "topics": [
+        "design_summary"
+      ]
+    },
+    {
+      "page": "design_wizard",
+      "title": "Wizard to Prepare a Design",
+      "topics": [
+        "design_wizard"
+      ]
+    },
+    {
+      "page": "evaluate_set",
+      "title": "Evaluate a Primer Set",
+      "topics": [
+        "evaluate_set"
+      ]
+    },
+    {
+      "page": "evaluation",
+      "title": "The Evaluation of a Primer Set",
+      "topics": [
+        "binding_events",
+        "constraint_values",
+        "evaluation",
+        "primer_coverage",
+        "set_summary",
+        "summary.Evaluation",
+        "template_coverage",
+        "uncovered"
+      ]
+    },
+    {
+      "page": "Input",
+      "title": "Input Functionalities.",
+      "topics": [
+        "Input",
+        "Primers",
+        "Primers-class",
+        "read_primers",
+        "read_settings",
+        "read_templates",
+        "Templates",
+        "Templates-class"
+      ]
+    },
+    {
+      "page": "locate_anchor",
+      "title": "Locate an Anchor in the Templates",
+      "topics": [
+        "locate_anchor"
+      ]
+    },
+    {
+      "page": "Output",
+      "title": "Output Functionalities.",
+      "topics": [
+        "create_coverage_xls",
+        "create_report",
+        "Output",
+        "write_primers",
+        "write_settings",
+        "write_templates"
+      ]
+    },
+    {
+      "page": "Plots",
+      "title": "Plotting Functions.",
+      "concept": [
+        "templates"
+      ],
+      "topics": [
+        "Plots",
+        "plot_conservation",
+        "plot_constraint",
+        "plot_constraint_deviation",
+        "plot_constraint_fulfillment",
+        "plot_cvg_constraints",
+        "plot_cvg_vs_set_size",
+        "plot_penalty_vs_set_size",
+        "plot_primer",
+        "plot_primer_binding_regions",
+        "plot_primer_cvg",
+        "plot_primer_subsets",
+        "plot_template_cvg"
+      ]
+    },
+    {
+      "page": "PrimerDesign",
+      "title": "Primer Design Functionalities.",
+      "topics": [
+        "design_primers",
+        "get_initial_primers",
+        "PrimerDesign"
+      ]
+    },
+    {
+      "page": "PrimerEval",
+      "title": "Primer Evaluation.",
+      "topics": [
+        "check_constraints",
+        "check_restriction_sites",
+        "filter_primers",
+        "PrimerEval",
+        "primer_significance",
+        "subset_primer_set"
+      ]
+    },
+    {
+      "page": "reference_columns",
+      "title": "Alignment Columns of a Reference Interval",
+      "topics": [
+        "reference_columns"
+      ]
+    },
+    {
+      "page": "regions_from_annotation",
+      "title": "Binding Regions from an Annotation File",
+      "topics": [
+        "regions_from_annotation"
+      ]
+    },
+    {
+      "page": "reset_config",
+      "title": "Remove the Stored Configuration",
+      "topics": [
+        "reset_config"
+      ]
+    },
+    {
+      "page": "result_tables",
+      "title": "Result Tables of an Evaluation",
+      "topics": [
+        "result_tables"
+      ]
+    },
+    {
+      "page": "runTutorial",
+      "title": "The openPrimeR Tutorial.",
+      "topics": [
+        "runTutorial"
+      ]
+    },
+    {
+      "page": "Scoring",
+      "title": "Scoring Functions.",
+      "topics": [
+        "score_conservation",
+        "score_degen",
+        "score_primers",
+        "Scoring"
+      ]
+    },
+    {
+      "page": "Settings",
+      "title": "Settings Functionalities.",
+      "concept": [
+        "settings functions"
+      ],
+      "topics": [
+        "conOptions",
+        "conOptions,DesignSettings-method",
+        "conOptions<-",
+        "conOptions<-,DesignSettings-method",
+        "constraintLimits",
+        "constraintLimits,DesignSettings-method",
+        "constraintLimits<-",
+        "constraintLimits<-,DesignSettings-method",
+        "ConstraintOptions",
+        "ConstraintOptions-class",
+        "constraints",
+        "constraints,AbstractConstraintSettings-method",
+        "constraints,DesignSettings-method",
+        "constraints<-",
+        "constraints<-,AbstractConstraintSettings,list-method",
+        "constraints<-,DesignSettings,list-method",
+        "ConstraintSettings",
+        "ConstraintSettings-class",
+        "CoverageConstraints",
+        "CoverageConstraints-class",
+        "cvg_constraints",
+        "cvg_constraints,DesignSettings-method",
+        "cvg_constraints<-",
+        "cvg_constraints<-,DesignSettings-method",
+        "DesignSettings",
+        "DesignSettings-class",
+        "parallel_setup",
+        "PCR",
+        "PCR,DesignSettings-method",
+        "PCR<-",
+        "PCR<-,DesignSettings-method",
+        "PCR_Conditions",
+        "PCR_Conditions-class",
+        "Settings"
+      ]
+    },
+    {
+      "page": "setup_wizard",
+      "title": "Guided Setup",
+      "topics": [
+        "setup_wizard"
+      ]
+    },
+    {
+      "page": "show_config",
+      "title": "Show the Stored Configuration",
+      "topics": [
+        "show_config"
+      ]
+    },
+    {
+      "page": "suggest_binding_regions",
+      "title": "Suggest Binding Regions",
+      "topics": [
+        "suggest_binding_regions"
+      ]
+    },
+    {
+      "page": "TemplatesFunctions",
+      "title": "Template Functionalities.",
+      "topics": [
+        "adjust_binding_regions",
+        "assign_binding_regions",
+        "select_regions_by_conservation",
+        "TemplatesFunctions",
+        "update_template_cvg"
+      ]
+    },
+    {
+      "page": "updateObject",
+      "title": "Updates Objects Saved with openPrimeR 1.",
+      "topics": [
+        "updateObject,DesignSettings-method",
+        "updateObject,Primers-method",
+        "updateObject,Templates-method"
+      ]
+    },
+    {
+      "page": "v1_columns",
+      "title": "Version 1 Columns from Result Tables",
+      "topics": [
+        "v1_columns"
+      ]
+    },
+    {
+      "page": "validate_binding_regions",
+      "title": "Validate Binding Regions",
+      "topics": [
+        "validate_binding_regions"
+      ]
+    }
+  ],
+  "_readme": "https://github.com/bioc/openPrimeR/raw/HEAD/README.md",
+  "_rundeps": [
+    "BiocGenerics",
+    "Biostrings",
+    "crayon",
+    "generics",
+    "IRanges",
+    "Rcpp",
+    "S4Vectors",
+    "Seqinfo",
+    "XML",
+    "XVector"
+  ],
+  "_sysdeps": [
+    {
+      "shlib": "libstdc++",
+      "package": "libstdc++6",
+      "source": "gcc",
+      "version": "16-20260322-1ubuntu1",
+      "name": "c++",
+      "homepage": "http://gcc.gnu.org/",
+      "description": "GNU Standard C++ Library v3"
+    }
+  ],
+  "_vignettes": [
+    {
+      "source": "openPrimeR_vignette.Rmd",
+      "filename": "openPrimeR_vignette.html",
+      "title": "Designing and analyzing multiplex PCR primers with openPrimeR",
+      "author": "Matthias Heiter",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Overview of the package",
+        "Which templates are amplified by the primers?",
+        "How well do the primers fulfill desired physicochemical properties?",
+        "Among multiple sets of primers, which seems to be the best for a specific task?",
+        "How small can a primer set be while covering the templates?",
+        "Preliminaries",
+        "Loading data",
+        "Loading templates",
+        "Uniform binding regions",
+        "Individual binding regions",
+        "Loading and writing settings",
+        "Designing primers",
+        "Guided setup",
+        "Analyzing primers",
+        "Loading primers",
+        "Evaluation of biochemical constraints",
+        "Primer coverage",
+        "Reading the evaluation",
+        "Optimal primer subsets",
+        "Binding regions",
+        "Constraint evaluation",
+        "Filtering primers",
+        "Report generation",
+        "Comparing primer sets",
+        "Want to learn more?"
+      ],
+      "created": "2017-08-16 10:28:38",
+      "modified": "2026-12-09 16:04:13",
+      "commits": 19
+    },
+    {
+      "source": "migration_v1_to_v2.Rmd",
+      "filename": "migration_v1_to_v2.html",
+      "title": "Migrating from openPrimeR 1 to openPrimeR 2",
+      "author": "openPrimeR authors",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "What stays",
+        "Results that differ",
+        "Functions",
+        "Reading the results",
+        "What a result contains",
+        "Settings",
+        "Templates and binding regions",
+        "Size and speed",
+        "Data and examples",
+        "Running a design",
+        "Installing"
+      ],
+      "created": "2026-12-09 16:07:06",
+      "modified": "2026-12-09 16:07:06",
+      "commits": 1
+    },
+    {
+      "source": "binding_regions.Rmd",
+      "filename": "binding_regions.html",
+      "title": "Where the primers bind",
+      "author": "openPrimeR authors",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "1. The question first",
+        "2. Expressed regions: no range needed",
+        "Reading frame, coding.start and coding.end",
+        "3. Windows: regions that are not expressed",
+        "4. Making the table from what you already have",
+        "Your own spreadsheet",
+        "GFF3 or BED",
+        "Annotation from databases and GenBank",
+        "A motif or an existing primer",
+        "Ranking regions",
+        "5. Checking what you set",
+        "6. Mistakes seen in practice",
+        "7. Coming from openPrimeR 1"
+      ],
+      "created": "2026-12-08 18:53:35",
+      "modified": "2026-12-09 16:07:06",
+      "commits": 4
+    }
+  ],
+  "_score": 4.892094602690481,
+  "_indexed": true,
+  "_nocasepkg": "openprimer",
+  "_universes": [
+    "bioc",
+    "mattheiter"
+  ],
+  "_previous": "1.37.2",
+  "_binaries": [
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "1.37.2",
+      "date": "2026-12-06T09:54:33.000Z",
+      "commit": "194ebc723c936ae9f43c221c35ace3a82d2d60d5",
+      "fileid": "https://r2.ropensci.org/ec3b488b9cee66c7065c642cd416ca17988965391d47ea03ea812d952bf612b4",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/47634948709"
+    },
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:45:11.000Z",
+      "distro": "resolute",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/e7f1da43ebf93d251a09517d6863b184060047c57e154f7d8c703962d92a99a2",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:45:33.000Z",
+      "distro": "resolute",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/9185c0f9a2b9c4e54c8a2655df2e99ee09d2e51fb7cbddc97543db14769ddca3",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:44:12.000Z",
+      "distro": "resolute",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/3daae5e61bad24a0f79be9cd4a8af8451dfad14b55665b59373ccc5241ca1895",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:45:28.000Z",
+      "distro": "resolute",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/50323faa62c61ad6e9cc2157c97c54e17d87d294ced74f52012ff351c54dbac5",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:44:16.000Z",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/3215dc784fac956015861ecd4ba8b359a4605bb36731607869a0d684903099ce",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:46:09.000Z",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/2fd90d380a08d926ba8e431e1cc28fedcf0544a8906d21c0b91fd7df21459e90",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:44:38.000Z",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/40775e535b7f3897fb14a838514c441aa7c2ea3229c0faaec25e66915ea27c41",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:45:46.000Z",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/6e01162a1f6a6d9968c851392b974401764527992eaac314341cb82f69e9cd6a",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:47:45.000Z",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/4a49b66ca753aadd61f4f07fbe4c47ea90d78f97a7b968605fdf58635e5779fc",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:43:37.000Z",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/465ecb35c9ada4f7b9606a2daa08ba534e5902049409ca5943991629a8531203",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:43:22.000Z",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/3a2bad1715aaec5be71c7714e8546b9ec8a7b32fd2e75ff11eb883884811e391",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:48:04.000Z",
+      "arch": "aarch64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/0b239ad9feec994b7eaa1db0c261b166c14dd6e2dd2de3ebe28f946ed2c53c07",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.99.0",
+      "date": "2026-12-10T04:43:30.000Z",
+      "arch": "x86_64",
+      "commit": "2fd883863032da43b1b730426f2e3e6cdfada8a1",
+      "fileid": "https://r2.ropensci.org/15404c9bae4e3de68089506d12212a21b0d977d621d20bd594ee1201a2a34f14",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/48473035712"
+    }
+  ]
+}
