@@ -1,0 +1,866 @@
+{
+  "_id": "6b2310d7cb0ab3ffb3510f5d",
+  "Package": "rgsepd",
+  "Type": "Package",
+  "Title": "Gene Set Enrichment / Projection Displays",
+  "Version": "1.47.2",
+  "Date": "2026-12-10",
+  "Authors@R": "person(given = \"Karl\", family = \"Stamm\",\nemail = \"karl.stamm@gmail.com\", role = c(\"aut\", \"cre\"))",
+  "Description": "R/GSEPD is a bioinformatics package for R to help\ndisambiguate transcriptome samples (a matrix of RNA-Seq counts\nat transcript IDs) by automating differential expression (with\nDESeq2), then gene set enrichment (with GOSeq), and finally a\nN-dimensional projection to quantify in which ways each sample\nis like either treatment group.",
+  "License": "GPL-3",
+  "biocViews": "ImmunoOncology, Software, DifferentialExpression,\nGeneSetEnrichment, RNASeq",
+  "VignetteBuilder": "knitr",
+  "Config/testthat/edition": "3",
+  "Config/pak/sysreqs": "make libbz2-dev libicu-dev liblzma-dev libpng-dev\nlibxml2-dev libssl-dev xz-utils zlib1g-dev",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-16 14:45:39 UTC",
+  "RemoteUrl": "https://github.com/bioc/rgsepd",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "1d1bba502430e88723a406c560fcc4e42b069198",
+  "NeedsCompilation": "no",
+  "Packaged": {
+    "Date": "2026-12-16 22:12:49 UTC",
+    "User": "root"
+  },
+  "Author": "Karl Stamm [aut, cre]",
+  "Maintainer": "Karl Stamm <karl.stamm@gmail.com>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "rgsepd_1.47.2.tar.gz",
+  "_fileid": "https://r2.ropensci.org/b098b7fe852d1e9bd5f984851182366d70e9559ed722fa491cc3d1d2c2e656f3",
+  "_filesize": 1289507,
+  "_sha256": "b098b7fe852d1e9bd5f984851182366d70e9559ed722fa491cc3d1d2c2e656f3",
+  "_expires": "2027-03-26T22:29:41.000Z",
+  "_created": "2026-12-16T22:12:49.000Z",
+  "_published": "2026-12-16T22:29:43.096Z",
+  "_upstream": "https://github.com/bioc/rgsepd",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Karl Stamm",
+    "email": "karl.stamm@gmail.com",
+    "login": "kstammits",
+    "description": "",
+    "uuid": 22563928
+  },
+  "_jobs": [
+    {
+      "job": 153849512766,
+      "time": 239,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "NOTE",
+      "artifact": "17055007896"
+    },
+    {
+      "job": 153849512785,
+      "time": 839,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "17056545810"
+    },
+    {
+      "job": 153849512677,
+      "time": 660,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "ERROR",
+      "artifact": "17054134479"
+    },
+    {
+      "job": 153849513254,
+      "time": 673,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "ERROR",
+      "artifact": "17055771811"
+    },
+    {
+      "job": 153849512738,
+      "time": 932,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "ERROR",
+      "artifact": "17056870248"
+    },
+    {
+      "job": 153844500888,
+      "time": 427,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17054111879"
+    },
+    {
+      "job": 153849512827,
+      "time": 245,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "OK",
+      "artifact": "17053363526"
+    },
+    {
+      "job": 153849512980,
+      "time": 810,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "ERROR",
+      "artifact": "17056336029"
+    },
+    {
+      "job": 153849513198,
+      "time": 811,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "ERROR",
+      "artifact": "17056355998"
+    },
+    {
+      "job": 153849512990,
+      "time": 675,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "ERROR",
+      "artifact": "17053618981"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 0,
+    "note": 16
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514",
+  "_commit": {
+    "id": "1d1bba502430e88723a406c560fcc4e42b069198",
+    "author": "Karl Stamm <karl@Karls-MBA2023.local>",
+    "committer": "Karl Stamm <karl@Karls-MBA2023.local>",
+    "message": "hoist batch message format strings out of signal calls (BiocCheck: no paste inside stop/warning)\n",
+    "time": 1797432339
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "R",
+      "version": ">= 4.2.0",
+      "role": "Depends"
+    },
+    {
+      "package": "DESeq2",
+      "role": "Depends"
+    },
+    {
+      "package": "goseq",
+      "version": ">= 1.28",
+      "role": "Depends"
+    },
+    {
+      "package": "gplots",
+      "role": "Imports"
+    },
+    {
+      "package": "biomaRt",
+      "role": "Imports"
+    },
+    {
+      "package": "org.Hs.eg.db",
+      "role": "Imports"
+    },
+    {
+      "package": "GO.db",
+      "role": "Imports"
+    },
+    {
+      "package": "SummarizedExperiment",
+      "role": "Imports"
+    },
+    {
+      "package": "AnnotationDbi",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocGenerics",
+      "role": "Imports"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "boot",
+      "role": "Suggests"
+    },
+    {
+      "package": "tools",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "role": "Suggests"
+    },
+    {
+      "package": "xtable",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "role": "Suggests"
+    },
+    {
+      "package": "withr",
+      "role": "Suggests"
+    },
+    {
+      "package": "HSMMSingleCell",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-18",
+      "n": 2
+    },
+    {
+      "week": "2026-48",
+      "n": 2
+    },
+    {
+      "week": "2026-50",
+      "n": 32
+    },
+    {
+      "week": "2026-51",
+      "n": 9
+    }
+  ],
+  "_tags": [],
+  "_bioc": [
+    {
+      "branch": "devel",
+      "version": "1.47.0",
+      "bioc": "3.25",
+      "repository": "bioc",
+      "r": "4.7.0"
+    },
+    {
+      "branch": "release",
+      "version": "1.46.0",
+      "bioc": "3.24",
+      "repository": "bioc",
+      "r": "4.6.0"
+    }
+  ],
+  "_topics": [
+    "immunooncology",
+    "software",
+    "differentialexpression",
+    "genesetenrichment",
+    "rnaseq"
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 492,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 746,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/rgsepd"
+  },
+  "_mentions": 1,
+  "_searchresults": 10,
+  "_abi": {
+    "exports": [
+      {
+        "key": "rgsepd::GSEPDResult",
+        "hash": "e2f5a6be4f913e55"
+      }
+    ],
+    "imports": []
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/rgsepd.html"
+  ],
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Karl Stamm",
+      "email": "karl.stamm@gmail.com",
+      "role": [
+        "aut",
+        "cre"
+      ]
+    }
+  ],
+  "_exports": [
+    "DisplayName",
+    "exportGSEPD",
+    "ExtractProjection",
+    "GSEPD_ChangeConditions",
+    "GSEPD_ChangeOutput",
+    "GSEPD_DEGHeatmap",
+    "GSEPD_Export_DESeq",
+    "GSEPD_Heatmap",
+    "GSEPD_INIT",
+    "GSEPD_PCA_Plot",
+    "GSEPD_PCA_Spec",
+    "GSEPD_Process",
+    "GSEPD_ProcessAll",
+    "GSEPD_Projection_Plot",
+    "GSEPD_PullDEG",
+    "GSEPD_Result",
+    "loadGSEPD",
+    "Name_to_RefSeq",
+    "resultConfig",
+    "resultTable",
+    "resultTables",
+    "saveGSEPD",
+    "show"
+  ],
+  "_datasets": [
+    {
+      "name": "BodymapMicro",
+      "title": "Small 'counts' table for examples",
+      "object": "BodymapMicro",
+      "file": "BodymapMicro.rda",
+      "class": [
+        "data.frame"
+      ],
+      "fields": [
+        "adipose.1",
+        "adipose.2",
+        "adipose.3",
+        "adipose.4",
+        "blood.1",
+        "blood.2",
+        "blood.3",
+        "blood.4"
+      ],
+      "rows": 300,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "BodymapMicroMeta",
+      "title": "Metadata for the small example counts table",
+      "object": "BodymapMicroMeta",
+      "file": "BodymapMicroMeta.rda",
+      "class": [
+        "data.frame"
+      ],
+      "fields": [
+        "Sample",
+        "Condition",
+        "SHORTNAME"
+      ],
+      "rows": 8,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "BodymapMicroResult",
+      "title": "A completed small GSEPD run, for examples",
+      "object": "BodymapMicroResult",
+      "file": "BodymapMicroResult.rda",
+      "class": [
+        "GSEPDResult"
+      ],
+      "fields": [],
+      "table": false,
+      "tojson": false
+    },
+    {
+      "name": "IlluminaBodymap",
+      "title": "Sample RNA-Seq Counts data",
+      "object": "IlluminaBodymap",
+      "file": "IlluminaBodymap.csv.gz",
+      "class": [
+        "data.frame"
+      ],
+      "fields": [
+        "adipose.1",
+        "adipose.2",
+        "adipose.3",
+        "adipose.4",
+        "blood.1",
+        "blood.2",
+        "blood.3",
+        "blood.4",
+        "heart.1",
+        "heart.2",
+        "heart.3",
+        "heart.4",
+        "skeletal_muscle.1",
+        "skeletal_muscle.2",
+        "skeletal_muscle.3",
+        "skeletal_muscle.4"
+      ],
+      "rows": 37653,
+      "table": true,
+      "tojson": true
+    },
+    {
+      "name": "IlluminaBodymapMeta",
+      "title": "Metadata table for the included sample data",
+      "object": "IlluminaBodymapMeta",
+      "file": "IlluminaBodymapMeta.csv.gz",
+      "class": [
+        "data.frame"
+      ],
+      "fields": [
+        "Sample",
+        "Condition",
+        "SHORTNAME"
+      ],
+      "rows": 16,
+      "table": true,
+      "tojson": true
+    }
+  ],
+  "_help": [
+    {
+      "page": "rgsepd-package",
+      "title": "R/Gene Set Enrichment and Projection Displays",
+      "topics": [
+        "rgsepd-package",
+        "rgsepd"
+      ]
+    },
+    {
+      "page": "BodymapMicro",
+      "title": "Small 'counts' table for examples",
+      "topics": [
+        "BodymapMicro"
+      ]
+    },
+    {
+      "page": "BodymapMicroMeta",
+      "title": "Metadata for the small example counts table",
+      "topics": [
+        "BodymapMicroMeta"
+      ]
+    },
+    {
+      "page": "BodymapMicroResult",
+      "title": "A completed small GSEPD run, for examples",
+      "topics": [
+        "BodymapMicroResult"
+      ]
+    },
+    {
+      "page": "DisplayName",
+      "title": "DisplayName",
+      "topics": [
+        "DisplayName"
+      ]
+    },
+    {
+      "page": "exportGSEPD",
+      "title": "Re-emit the CSV table set from a GSEPDResult",
+      "topics": [
+        "exportGSEPD"
+      ]
+    },
+    {
+      "page": "ExtractProjection",
+      "title": "ExtractProjection",
+      "topics": [
+        "ExtractProjection"
+      ]
+    },
+    {
+      "page": "GSEPD_ChangeConditions",
+      "title": "GSEPD_ChangeConditions",
+      "topics": [
+        "GSEPD_ChangeConditions"
+      ]
+    },
+    {
+      "page": "GSEPD_ChangeOutput",
+      "title": "GSEPD_ChangeOutput",
+      "topics": [
+        "GSEPD_ChangeOutput"
+      ]
+    },
+    {
+      "page": "GSEPD_DEGHeatmap",
+      "title": "Differentially Expressed Genes Heatmap",
+      "topics": [
+        "GSEPD_DEGHeatmap"
+      ]
+    },
+    {
+      "page": "GSEPD_Export_DESeq",
+      "title": "Export DESeqDataSet object",
+      "topics": [
+        "GSEPD_Export_DESeq"
+      ]
+    },
+    {
+      "page": "GSEPD_Heatmap",
+      "title": "GSEPD_Heatmap",
+      "topics": [
+        "GSEPD_Heatmap"
+      ]
+    },
+    {
+      "page": "GSEPD_INIT",
+      "title": "Initialization",
+      "topics": [
+        "GSEPD_INIT"
+      ]
+    },
+    {
+      "page": "GSEPD_PCA_Plot",
+      "title": "Principle Components Analysis figure generation",
+      "topics": [
+        "GSEPD_PCA_Plot"
+      ]
+    },
+    {
+      "page": "GSEPD_PCA_Spec",
+      "title": "Specialized PCA Plot",
+      "topics": [
+        "GSEPD_PCA_Spec"
+      ]
+    },
+    {
+      "page": "GSEPD_Process",
+      "title": "Processing",
+      "topics": [
+        "GSEPD_Process"
+      ]
+    },
+    {
+      "page": "GSEPD_ProcessAll",
+      "title": "GSEPD_ProcessAll",
+      "topics": [
+        "GSEPD_ProcessAll"
+      ]
+    },
+    {
+      "page": "GSEPD_Projection_Plot",
+      "title": "Draw one gene set's projection figure on your own device",
+      "topics": [
+        "GSEPD_Projection_Plot"
+      ]
+    },
+    {
+      "page": "GSEPD_PullDEG",
+      "title": "Pull Differentially Expressed Genes",
+      "topics": [
+        "GSEPD_PullDEG"
+      ]
+    },
+    {
+      "page": "GSEPDResult",
+      "title": "In-memory result of a completed GSEPD run",
+      "topics": [
+        "GSEPDResult",
+        "GSEPDResult-class",
+        "show,GSEPDResult-method"
+      ]
+    },
+    {
+      "page": "IlluminaBodymap",
+      "title": "Sample RNA-Seq Counts data",
+      "topics": [
+        "IlluminaBodymap"
+      ]
+    },
+    {
+      "page": "IlluminaBodymapMeta",
+      "title": "Metadata table for the included sample data",
+      "topics": [
+        "IlluminaBodymapMeta"
+      ]
+    },
+    {
+      "page": "Name_to_RefSeq",
+      "title": "Name to RefSeq",
+      "topics": [
+        "Name_to_RefSeq"
+      ]
+    },
+    {
+      "page": "resultTables",
+      "title": "Accessors for GSEPDResult objects",
+      "topics": [
+        "deTable",
+        "goTables",
+        "projections",
+        "resultConfig",
+        "resultTable",
+        "resultTables",
+        "resultVersions"
+      ]
+    },
+    {
+      "page": "saveGSEPD",
+      "title": "Persist a GSEPDResult to one RDS file",
+      "topics": [
+        "loadGSEPD",
+        "saveGSEPD"
+      ]
+    }
+  ],
+  "_rundeps": [
+    "abind",
+    "AnnotationDbi",
+    "askpass",
+    "BH",
+    "BiasedUrn",
+    "Biobase",
+    "BiocBaseUtils",
+    "BiocFileCache",
+    "BiocGenerics",
+    "BiocIO",
+    "BiocParallel",
+    "biomaRt",
+    "Biostrings",
+    "bit",
+    "bit64",
+    "bitops",
+    "blob",
+    "cachem",
+    "carrier",
+    "caTools",
+    "cigarillo",
+    "cli",
+    "codetools",
+    "cpp11",
+    "crayon",
+    "curl",
+    "DBI",
+    "dbplyr",
+    "DelayedArray",
+    "DESeq2",
+    "dplyr",
+    "farver",
+    "fastmap",
+    "filelock",
+    "formatR",
+    "futile.logger",
+    "futile.options",
+    "geneLenDataBase",
+    "generics",
+    "GenomeInfoDb",
+    "GenomicAlignments",
+    "GenomicFeatures",
+    "GenomicRanges",
+    "ggplot2",
+    "glue",
+    "GO.db",
+    "goseq",
+    "gplots",
+    "gtable",
+    "gtools",
+    "hms",
+    "httr",
+    "httr2",
+    "IRanges",
+    "isoband",
+    "jsonlite",
+    "KEGGREST",
+    "KernSmooth",
+    "labeling",
+    "lambda.r",
+    "lattice",
+    "lifecycle",
+    "lobstr",
+    "locfit",
+    "magrittr",
+    "Matrix",
+    "MatrixGenerics",
+    "matrixStats",
+    "memoise",
+    "mgcv",
+    "mime",
+    "mirai",
+    "nanonext",
+    "nlme",
+    "openssl",
+    "org.Hs.eg.db",
+    "pillar",
+    "pkgconfig",
+    "png",
+    "prettyunits",
+    "progress",
+    "purrr",
+    "R6",
+    "RColorBrewer",
+    "Rcpp",
+    "RcppArmadillo",
+    "RCurl",
+    "restfulr",
+    "Rhtslib",
+    "rjson",
+    "rlang",
+    "Rsamtools",
+    "RSQLite",
+    "rtracklayer",
+    "S4Arrays",
+    "S4Vectors",
+    "S7",
+    "scales",
+    "Seqinfo",
+    "snow",
+    "SparseArray",
+    "stringi",
+    "stringr",
+    "SummarizedExperiment",
+    "sys",
+    "tibble",
+    "tidyr",
+    "tidyselect",
+    "txdbmaker",
+    "UCSC.utils",
+    "utf8",
+    "vctrs",
+    "viridisLite",
+    "withr",
+    "XML",
+    "xml2",
+    "XVector",
+    "yaml"
+  ],
+  "_vignettes": [
+    {
+      "source": "rgsepd.Rmd",
+      "filename": "rgsepd.html",
+      "title": "R/GSEPD Tutorial \u2014 Gene Set Enrichment and Projection Displays",
+      "author": "Karl Stamm --- karl.stamm@gmail.com",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Introduction",
+        "Usage",
+        "Naming Conventions",
+        "Accounting for Batch Effects (optional)",
+        "Results",
+        "Heatmap Organizational Clustering",
+        "Session Info"
+      ],
+      "created": "2026-12-12 15:42:51",
+      "modified": "2026-12-16 04:26:55",
+      "commits": 2
+    }
+  ],
+  "_score": 3.6020599913279625,
+  "_indexed": true,
+  "_nocasepkg": "rgsepd",
+  "_universes": [
+    "bioc",
+    "kstammits"
+  ],
+  "_previous": "1.47.1",
+  "_binaries": [
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:19:32.000Z",
+      "distro": "resolute",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/f326831aaea88ccf0a9c10213cb3500481545213239ccdd72421cff0667c6712",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:17:24.000Z",
+      "distro": "resolute",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/1925945a06c2b067993ac9ddb2677ef77b7d85a3c28efbf468ffe0011957948f",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:15:37.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/313d594860e6e0cfa546a5fd6a3833364d396bc40f74a0dbae9310d0c8e87e59",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:16:31.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/7423ba24128e5c4e24404d744d0e8c609102e51c3a164d801e76cde4a7a89e26",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:17:40.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/22f58dfd1d496bfdb0dfc2b534df60064496eea7adc64f811ab4f94e90ddff57",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:16:49.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/ed37463207f20becb3ab2dd5c521d7572675fcf399cbddfb9b0714c8e8e0dfa1",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:16:44.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/265c0d80fe35ee6f96c04fe0af44d907a5d3c65c0bf226f9be8ee181b6dd57d2",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "1.47.2",
+      "date": "2026-12-16T22:16:31.000Z",
+      "commit": "1d1bba502430e88723a406c560fcc4e42b069198",
+      "fileid": "https://r2.ropensci.org/3be7c7e64a8cf131ac367d0347bc63392a6bde6b27f89dfacb79ab8c2a48826f",
+      "status": "failure",
+      "check": "ERROR",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/49916726514"
+    }
+  ]
+}
