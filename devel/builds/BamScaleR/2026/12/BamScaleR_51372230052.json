@@ -1,0 +1,1224 @@
+{
+  "_id": "6b2bf208f50d4f24653b7758",
+  "Package": "BamScaleR",
+  "Type": "Package",
+  "Title": "Bioconductor-Friendly Multithreaded BAM Processing",
+  "Version": "0.99.7",
+  "Authors@R": "c(\nperson(\"Chirag\", \"Parsania\", email = \"chirag.parsania@gmail.com\", role = c(\"aut\", \"cre\"))\n)",
+  "Description": "BamScaleR reads BAM files using multiple threads per file\nand returns the objects that Bioconductor workflows already\nuse, so it can take the place of Rsamtools::scanBam() and\nGenomicAlignments::readGAlignments() in existing analyses. It\nbuilds on the ompBAM C++ library, which decompresses BAM blocks\nin parallel, and adds readers that select fields like\nscanBam(), apply the flag, mapping-quality and region filters\nof Rsamtools::ScanBamParam, and return a data.frame, DataFrame,\nscanBam-style list, GAlignments or GAlignmentPairs object. It\nalso computes common summaries inside the multithreaded reader\nwithout creating per-read R objects: per-chromosome read\ncounts, paired-end fragment-size and mapping-quality\ndistributions, per-base coverage as an RleList, and coverage\nwritten directly to a bigWig file. Several BAM files can\nadditionally be processed in parallel with BiocParallel.",
+  "License": "MIT + file LICENSE",
+  "biocViews": "Software, DataImport, Sequencing, Coverage, Alignment,\nQualityControl",
+  "Encoding": "UTF-8",
+  "Roxygen": "list(markdown = TRUE)",
+  "VignetteBuilder": "knitr",
+  "Config/testthat/edition": "3",
+  "SystemRequirements": "C++17, OpenMP (optional; enables multithreaded\nreading)",
+  "NeedsCompilation": "yes",
+  "URL": "https://cparsania.github.io/BamScaleR/",
+  "BugReports": "https://github.com/cparsania/BamScaleR/issues",
+  "Config/roxygen2/version": "8.0.0",
+  "Config/pak/sysreqs": "libbz2-dev liblzma-dev libssl-dev xz-utils\nzlib1g-dev",
+  "Repository": "https://bioc.r-universe.dev",
+  "Date/Publication": "2026-12-23 11:45:27 UTC",
+  "RemoteUrl": "https://github.com/bioc/BamScaleR",
+  "RemoteRef": "HEAD",
+  "RemoteSha": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+  "Packaged": {
+    "Date": "2026-12-23 15:48:51 UTC",
+    "User": "root"
+  },
+  "Author": "Chirag Parsania [aut, cre]",
+  "Maintainer": "Chirag Parsania <chirag.parsania@gmail.com>",
+  "_user": "bioc",
+  "_type": "src",
+  "_file": "BamScaleR_0.99.7.tar.gz",
+  "_fileid": "https://r2.ropensci.org/bb23083150c963deac0a982d95c75d3e94bbcd9927bee852908a50f59ab153e5",
+  "_filesize": 2030744,
+  "_sha256": "bb23083150c963deac0a982d95c75d3e94bbcd9927bee852908a50f59ab153e5",
+  "_expires": "2027-04-02T16:08:38.000Z",
+  "_created": "2026-12-23T15:48:51.000Z",
+  "_published": "2026-12-23T16:08:40.554Z",
+  "_upstream": "https://github.com/bioc/BamScaleR",
+  "_status": "success",
+  "_maintainer": {
+    "name": "Chirag Parsania",
+    "email": "chirag.parsania@gmail.com",
+    "login": "cparsania",
+    "twitter": "@ChiragParsania",
+    "description": "Bioinformatics. Postdoc at @centenary institute. ",
+    "uuid": 10338600
+  },
+  "_jobs": [
+    {
+      "job": 158724560615,
+      "time": 168,
+      "config": "bioc-checks",
+      "r": "4.6.2",
+      "check": "NOTE",
+      "artifact": "17678903121"
+    },
+    {
+      "job": 158724560715,
+      "time": 301,
+      "config": "linux-devel-arm64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "17681030672"
+    },
+    {
+      "job": 158724560941,
+      "time": 437,
+      "config": "linux-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "17680930703"
+    },
+    {
+      "job": 158724560949,
+      "time": 385,
+      "config": "linux-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17681005590"
+    },
+    {
+      "job": 158724560992,
+      "time": 450,
+      "config": "linux-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17678484795"
+    },
+    {
+      "job": 158724561072,
+      "time": 367,
+      "config": "macos-oldrel-arm64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "17681975062"
+    },
+    {
+      "job": 158724560930,
+      "time": 778,
+      "config": "macos-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "17680937908"
+    },
+    {
+      "job": 158724560939,
+      "time": 415,
+      "config": "macos-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17680607405"
+    },
+    {
+      "job": 158724560977,
+      "time": 702,
+      "config": "macos-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17682055347"
+    },
+    {
+      "job": 158720197669,
+      "time": 346,
+      "config": "source",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17679473932"
+    },
+    {
+      "job": 158724560713,
+      "time": 141,
+      "config": "wasm-release",
+      "r": "4.6.0",
+      "check": "OK",
+      "artifact": "17680482003"
+    },
+    {
+      "job": 158724561046,
+      "time": 376,
+      "config": "windows-devel-arm64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "17679008403"
+    },
+    {
+      "job": 158724560983,
+      "time": 387,
+      "config": "windows-devel-x86_64",
+      "r": "4.7.0",
+      "check": "OK",
+      "artifact": "17678629792"
+    },
+    {
+      "job": 158724561107,
+      "time": 372,
+      "config": "windows-oldrel-x86_64",
+      "r": "4.5.3",
+      "check": "OK",
+      "artifact": "17680935890"
+    },
+    {
+      "job": 158724561042,
+      "time": 359,
+      "config": "windows-release-arm64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17680976540"
+    },
+    {
+      "job": 158724560923,
+      "time": 355,
+      "config": "windows-release-x86_64",
+      "r": "4.6.2",
+      "check": "OK",
+      "artifact": "17679887834"
+    }
+  ],
+  "_bioccheck": {
+    "error": 0,
+    "warning": 0,
+    "note": 5
+  },
+  "_buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052",
+  "_commit": {
+    "id": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+    "author": "Chirag Parsania <chirag.parsania@gmail.com>",
+    "committer": "Chirag Parsania <chirag.parsania@gmail.com>",
+    "message": "BamScaleR 0.99.7: correct three ompBAM defects, and test against the\nstandard readers\n\nThree defects in ompBAM 1.16.0 made a result differ from\nRsamtools::scanBam() and GenomicAlignments::readGAlignments() with no\nerror or warning:\n\n  - a BAM whose records all fit in the decompression budget of the\n    header read (about 64 kB uncompressed, so a file of a few hundred\n    short reads or fewer) returned no records at all, from every reader\n    in the package, whichever tool wrote the file;\n  - a CIGAR of more than 65,535 operations came back as the\n    <l_seq>S<ref_len>N placeholder rather than being resolved from the\n    record's CG tag, so cigar, the GAlignments width and njunc, coverage\n    and which overlap were wrong for every long-CIGAR record;\n  - one tag of type H made every tag after it in the same record report\n    as absent.\n\nA standalone reproducer linking only ompBAM confirms all three are\nupstream, not BamScaleR's. src/ompbam_patch.hpp supplies corrected\ndefinitions for the affected ompBAM functions by predefining their\ninclude guards; if a future ompBAM renames a guard, its definitions\ncompile too and the build fails rather than silently reverting. The\nCIGAR is resolved in bs_cigar() in src/bamscale.cpp, under htslib's\nconditions, so a CIGAR that merely has the placeholder's shape and no CG\ntag is left alone.\n\nComparing field by field against scanBam() over the new corpus found\nfive further divergences of BamScaleR's own: rname for unmapped records;\nthe NA conventions for strand, qwidth, mapq, cigar, mpos and isize, in\nevery output mode including the GAlignments fast path; qwidth taken from\nthe stored read length rather than the CIGAR's query span; the seq and\nqual pool of an empty result; and an absent tag in as = \"scanBam\"\noutput. A B array tag with 32-bit integer elements was also formatted\nthrough double, writing 4000000000 as 4e+09.\n\nBecause qwidth is now the CIGAR's query span, it is no longer the number\nof bases a record stores, which is what com",
+    "time": 1798026327
+  },
+  "_distro": "resolute",
+  "_host": "GitHub-Actions",
+  "_registered": true,
+  "_dependencies": [
+    {
+      "package": "Rcpp",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "ompBAM",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "S4Vectors",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "IRanges",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "XVector",
+      "role": "LinkingTo"
+    },
+    {
+      "package": "BiocGenerics",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocParallel",
+      "role": "Imports"
+    },
+    {
+      "package": "Biostrings",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomeInfoDb",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomicAlignments",
+      "role": "Imports"
+    },
+    {
+      "package": "GenomicRanges",
+      "role": "Imports"
+    },
+    {
+      "package": "IRanges",
+      "role": "Imports"
+    },
+    {
+      "package": "methods",
+      "role": "Imports"
+    },
+    {
+      "package": "ompBAM",
+      "role": "Imports"
+    },
+    {
+      "package": "parallel",
+      "role": "Imports"
+    },
+    {
+      "package": "Rcpp",
+      "role": "Imports"
+    },
+    {
+      "package": "Rsamtools",
+      "role": "Imports"
+    },
+    {
+      "package": "S4Vectors",
+      "role": "Imports"
+    },
+    {
+      "package": "BiocStyle",
+      "role": "Suggests"
+    },
+    {
+      "package": "ggplot2",
+      "role": "Suggests"
+    },
+    {
+      "package": "knitr",
+      "role": "Suggests"
+    },
+    {
+      "package": "rmarkdown",
+      "role": "Suggests"
+    },
+    {
+      "package": "rtracklayer",
+      "role": "Suggests"
+    },
+    {
+      "package": "scales",
+      "role": "Suggests"
+    },
+    {
+      "package": "testthat",
+      "version": ">= 3.1.7",
+      "role": "Suggests"
+    },
+    {
+      "package": "withr",
+      "role": "Suggests"
+    }
+  ],
+  "_owner": "bioc",
+  "_selfowned": true,
+  "_usedby": 0,
+  "_updates": [
+    {
+      "week": "2026-08",
+      "n": 15
+    },
+    {
+      "week": "2026-09",
+      "n": 2
+    },
+    {
+      "week": "2026-11",
+      "n": 5
+    },
+    {
+      "week": "2026-12",
+      "n": 7
+    },
+    {
+      "week": "2026-13",
+      "n": 6
+    },
+    {
+      "week": "2026-17",
+      "n": 3
+    },
+    {
+      "week": "2026-19",
+      "n": 3
+    },
+    {
+      "week": "2026-22",
+      "n": 3
+    },
+    {
+      "week": "2026-31",
+      "n": 3
+    },
+    {
+      "week": "2026-33",
+      "n": 11
+    },
+    {
+      "week": "2026-41",
+      "n": 4
+    },
+    {
+      "week": "2026-42",
+      "n": 1
+    },
+    {
+      "week": "2026-48",
+      "n": 4
+    },
+    {
+      "week": "2026-52",
+      "n": 1
+    }
+  ],
+  "_tags": [],
+  "_bioc": [
+    {
+      "branch": "devel",
+      "version": "0.99.6",
+      "bioc": "3.25",
+      "repository": "bioc",
+      "r": "4.7.0"
+    }
+  ],
+  "_topics": [
+    "software",
+    "dataimport",
+    "sequencing",
+    "coverage",
+    "alignment",
+    "qualitycontrol",
+    "zlib",
+    "cpp",
+    "openmp"
+  ],
+  "_stars": 0,
+  "_contributors": [
+    {
+      "user": "cparsania",
+      "count": 79,
+      "uuid": 10338600
+    }
+  ],
+  "_userbio": {
+    "uuid": 2286807,
+    "type": "organization",
+    "name": "Bioconductor",
+    "followers": 495,
+    "description": "Software for the analysis and comprehension of high-throughput genomic data"
+  },
+  "_downloads": {
+    "count": 64,
+    "source": "https://www.bioconductor.org/packages/stats/bioc/BamScaleR"
+  },
+  "_devurl": "https://github.com/cparsania/bamscaler",
+  "_pkgdown": "https://cparsania.github.io/BamScaleR",
+  "_searchresults": 0,
+  "_abi": {
+    "exports": [],
+    "imports": [
+      {
+        "key": "IRanges::_alloc_IRanges()",
+        "hash": "1911ce2d8bd5f3ec"
+      },
+      {
+        "key": "IRanges::_copy_IRanges_slots()",
+        "hash": "55c0d367bcabfa54"
+      },
+      {
+        "key": "IRanges::_get_CompressedList_length()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "IRanges::_get_CompressedList_names()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_CompressedList_partitioning()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_CompressedList_unlistData()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_H2LGrouping_high2low()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_H2LGrouping_low2high()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_IRanges_length()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "IRanges::_get_IRanges_names()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_IRanges_start()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_IRanges_width()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_PartitioningByEnd_end()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_Partitioning_names()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "IRanges::_get_eltNROWS_from_CompressedIRangesList_holder()",
+        "hash": "4ba35a3a51c1149d"
+      },
+      {
+        "key": "IRanges::_get_elt_from_CompressedIRangesList_holder()",
+        "hash": "55d6e98c10cfe6f7"
+      },
+      {
+        "key": "IRanges::_get_elt_from_CompressedIntsList_holder()",
+        "hash": "d3c48ab1e7be6678"
+      },
+      {
+        "key": "IRanges::_get_end_elt_from_IRanges_holder()",
+        "hash": "1222f133193cc43e"
+      },
+      {
+        "key": "IRanges::_get_length_from_CompressedIRangesList_holder()",
+        "hash": "c9ee3347cad92c4b"
+      },
+      {
+        "key": "IRanges::_get_length_from_CompressedIntsList_holder()",
+        "hash": "22e986822b574070"
+      },
+      {
+        "key": "IRanges::_get_length_from_IRanges_holder()",
+        "hash": "af12ab990d80bbcb"
+      },
+      {
+        "key": "IRanges::_get_linear_subset_from_IRanges_holder()",
+        "hash": "cc308bb21fa3a8f3"
+      },
+      {
+        "key": "IRanges::_get_names_elt_from_IRanges_holder()",
+        "hash": "81007d01eb078d5f"
+      },
+      {
+        "key": "IRanges::_get_start_elt_from_IRanges_holder()",
+        "hash": "1222f133193cc43e"
+      },
+      {
+        "key": "IRanges::_get_width_elt_from_IRanges_holder()",
+        "hash": "1222f133193cc43e"
+      },
+      {
+        "key": "IRanges::_hold_CompressedIRangesList()",
+        "hash": "c33027dd5f55fdf9"
+      },
+      {
+        "key": "IRanges::_hold_CompressedIntegerList()",
+        "hash": "0afe81601b52d618"
+      },
+      {
+        "key": "IRanges::_hold_IRanges()",
+        "hash": "c87a41ce14f48fa5"
+      },
+      {
+        "key": "IRanges::_invert_overlap_code()",
+        "hash": "a9923e92cf379bec"
+      },
+      {
+        "key": "IRanges::_new_CompressedList()",
+        "hash": "8af3c1bf9cdb9454"
+      },
+      {
+        "key": "IRanges::_new_IRanges()",
+        "hash": "9770ed7ae349657a"
+      },
+      {
+        "key": "IRanges::_new_IRanges_from_IntPairAE()",
+        "hash": "9a36cd96547d412d"
+      },
+      {
+        "key": "IRanges::_new_PartitioningByEnd()",
+        "hash": "8af3c1bf9cdb9454"
+      },
+      {
+        "key": "IRanges::_new_list_of_IRanges_from_IntPairAEAE()",
+        "hash": "2cdb997bc8125e16"
+      },
+      {
+        "key": "IRanges::_set_IRanges_names()",
+        "hash": "55c0d367bcabfa54"
+      },
+      {
+        "key": "Rcpp::Rcpp_precious_preserve()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "Rcpp::Rcpp_precious_remove()",
+        "hash": "63d26947ba7e1377"
+      },
+      {
+        "key": "Rcpp::dataptr()",
+        "hash": "54e69ad2e6668c83"
+      },
+      {
+        "key": "Rcpp::demangle()",
+        "hash": "b0cfd6754c5ebc4e"
+      },
+      {
+        "key": "Rcpp::enterRNGScope()",
+        "hash": "a04a299137cef947"
+      },
+      {
+        "key": "Rcpp::exitRNGScope()",
+        "hash": "a04a299137cef947"
+      },
+      {
+        "key": "Rcpp::rcpp_get_stack_trace()",
+        "hash": "c684a9bbe15cdc52"
+      },
+      {
+        "key": "Rcpp::rcpp_set_stack_trace()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_Ocopy_byteblocks_from_i1i2()",
+        "hash": "9f4dfd63856356b8"
+      },
+      {
+        "key": "XVector::_Ocopy_byteblocks_from_subscript()",
+        "hash": "37b24366191e9918"
+      },
+      {
+        "key": "XVector::_Ocopy_byteblocks_to_i1i2()",
+        "hash": "9f4dfd63856356b8"
+      },
+      {
+        "key": "XVector::_Ocopy_byteblocks_to_subscript()",
+        "hash": "37b24366191e9918"
+      },
+      {
+        "key": "XVector::_Ocopy_bytes_from_i1i2_to_complex()",
+        "hash": "5c6ea52bd2357ee1"
+      },
+      {
+        "key": "XVector::_Ocopy_bytes_from_i1i2_with_lkup()",
+        "hash": "bf4a9b030d281005"
+      },
+      {
+        "key": "XVector::_Ocopy_bytes_from_subscript_with_lkup()",
+        "hash": "0fbd653f5337a41e"
+      },
+      {
+        "key": "XVector::_Ocopy_bytes_to_i1i2_with_lkup()",
+        "hash": "bf4a9b030d281005"
+      },
+      {
+        "key": "XVector::_Ocopy_bytes_to_subscript_with_lkup()",
+        "hash": "0fbd653f5337a41e"
+      },
+      {
+        "key": "XVector::_Orevcopy_byteblocks_from_i1i2()",
+        "hash": "9f4dfd63856356b8"
+      },
+      {
+        "key": "XVector::_Orevcopy_bytes_from_i1i2_with_lkup()",
+        "hash": "bf4a9b030d281005"
+      },
+      {
+        "key": "XVector::_alloc_XDouble()",
+        "hash": "1911ce2d8bd5f3ec"
+      },
+      {
+        "key": "XVector::_alloc_XDoubleList()",
+        "hash": "e80a44059526499d"
+      },
+      {
+        "key": "XVector::_alloc_XInteger()",
+        "hash": "1911ce2d8bd5f3ec"
+      },
+      {
+        "key": "XVector::_alloc_XIntegerList()",
+        "hash": "e80a44059526499d"
+      },
+      {
+        "key": "XVector::_alloc_XRaw()",
+        "hash": "1911ce2d8bd5f3ec"
+      },
+      {
+        "key": "XVector::_alloc_XRawList()",
+        "hash": "e80a44059526499d"
+      },
+      {
+        "key": "XVector::_delete_trailing_LF_or_CRLF()",
+        "hash": "d3d9ddf35cde8eac"
+      },
+      {
+        "key": "XVector::_filexp_fwrite()",
+        "hash": "3637683a4d067b05"
+      },
+      {
+        "key": "XVector::_filexp_gets()",
+        "hash": "a551ba9f1f73645f"
+      },
+      {
+        "key": "XVector::_filexp_putc()",
+        "hash": "455127f85d56f714"
+      },
+      {
+        "key": "XVector::_filexp_puts()",
+        "hash": "78e2ed6064e4376f"
+      },
+      {
+        "key": "XVector::_filexp_read()",
+        "hash": "ed44fd7b43e66c09"
+      },
+      {
+        "key": "XVector::_filexp_rewind()",
+        "hash": "63d26947ba7e1377"
+      },
+      {
+        "key": "XVector::_filexp_seek()",
+        "hash": "8b7ae9a1f137c15a"
+      },
+      {
+        "key": "XVector::_filexp_tell()",
+        "hash": "f8f171bf7848e073"
+      },
+      {
+        "key": "XVector::_get_SharedVector_length()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "XVector::_get_SharedVector_tag()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_get_XVectorList_length()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "XVector::_get_XVectorList_names()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_get_XVectorList_width()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_get_XVector_length()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "XVector::_get_XVector_offset()",
+        "hash": "2a2d7b8a802d4103"
+      },
+      {
+        "key": "XVector::_get_XVector_shared()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_get_XVector_tag()",
+        "hash": "33a97ea62b293da6"
+      },
+      {
+        "key": "XVector::_get_elt_from_XDoubleList_holder()",
+        "hash": "d6e42c5e0aa8e8f0"
+      },
+      {
+        "key": "XVector::_get_elt_from_XIntegerList_holder()",
+        "hash": "57231a9ceb0a6ca2"
+      },
+      {
+        "key": "XVector::_get_elt_from_XRawList_holder()",
+        "hash": "d3904f3d70da0457"
+      },
+      {
+        "key": "XVector::_get_length_from_XVectorList_holder()",
+        "hash": "39847a79e8a6358a"
+      },
+      {
+        "key": "XVector::_get_linear_subset_from_XVectorList_holder()",
+        "hash": "324e19a59967b2c7"
+      },
+      {
+        "key": "XVector::_hold_XDouble()",
+        "hash": "29f07163a38e7677"
+      },
+      {
+        "key": "XVector::_hold_XInteger()",
+        "hash": "6f89fa0e397a5c24"
+      },
+      {
+        "key": "XVector::_hold_XRaw()",
+        "hash": "4e0bf52c57d6e98c"
+      },
+      {
+        "key": "XVector::_hold_XVectorList()",
+        "hash": "db9e2ce9026ca86b"
+      },
+      {
+        "key": "XVector::_new_SharedVector()",
+        "hash": "5ff10e460b4147ef"
+      },
+      {
+        "key": "XVector::_new_XDoubleList_from_tag()",
+        "hash": "e8053dd7d7a9199d"
+      },
+      {
+        "key": "XVector::_new_XDoubleList_from_tags()",
+        "hash": "873fd652b3ff3181"
+      },
+      {
+        "key": "XVector::_new_XDouble_from_tag()",
+        "hash": "5ff10e460b4147ef"
+      },
+      {
+        "key": "XVector::_new_XIntegerList_from_IntAEAE()",
+        "hash": "1062cf64543bb87f"
+      },
+      {
+        "key": "XVector::_new_XIntegerList_from_tag()",
+        "hash": "e8053dd7d7a9199d"
+      },
+      {
+        "key": "XVector::_new_XIntegerList_from_tags()",
+        "hash": "873fd652b3ff3181"
+      },
+      {
+        "key": "XVector::_new_XInteger_from_tag()",
+        "hash": "5ff10e460b4147ef"
+      },
+      {
+        "key": "XVector::_new_XRawList_from_CharAEAE()",
+        "hash": "3cc8ed7c2b0c6660"
+      },
+      {
+        "key": "XVector::_new_XRawList_from_tag()",
+        "hash": "e8053dd7d7a9199d"
+      },
+      {
+        "key": "XVector::_new_XRawList_from_tags()",
+        "hash": "873fd652b3ff3181"
+      },
+      {
+        "key": "XVector::_new_XRaw_from_tag()",
+        "hash": "5ff10e460b4147ef"
+      },
+      {
+        "key": "XVector::_new_XVector()",
+        "hash": "a3d4acdbc213ab16"
+      },
+      {
+        "key": "XVector::_set_XVectorList_names()",
+        "hash": "55c0d367bcabfa54"
+      }
+    ]
+  },
+  "_rbuild": "4.6.2",
+  "_assets": [
+    "extra/BamScaleR.html",
+    "extra/citation.cff",
+    "extra/citation.html",
+    "extra/citation.json",
+    "extra/citation.txt",
+    "extra/contents.json",
+    "extra/manual.pdf",
+    "extra/NEWS.html",
+    "extra/NEWS.txt",
+    "extra/readme.html",
+    "extra/readme.md",
+    "LICENSE"
+  ],
+  "_homeurl": "https://github.com/cparsania/bamscaler",
+  "_realowner": "bioc",
+  "_cranurl": false,
+  "_authors": [
+    {
+      "name": "Chirag Parsania",
+      "email": "chirag.parsania@gmail.com",
+      "role": [
+        "aut",
+        "cre"
+      ]
+    }
+  ],
+  "_exports": [
+    "bam_count",
+    "bam_coverage",
+    "bam_coverage_bigwig",
+    "bam_read",
+    "decode_compact_qual",
+    "decode_compact_seq",
+    "decode_seqqual_compact",
+    "fragment_sizes",
+    "mapq_dist"
+  ],
+  "_help": [
+    {
+      "page": "bam_count",
+      "title": "Count BAM records with Bioconductor-compatible filtering",
+      "topics": [
+        "bam_count"
+      ]
+    },
+    {
+      "page": "bam_coverage",
+      "title": "Per-base coverage, aggregated in C++",
+      "topics": [
+        "bam_coverage"
+      ]
+    },
+    {
+      "page": "bam_coverage_bigwig",
+      "title": "Write per-base coverage to a bigWig, computed in C++",
+      "topics": [
+        "bam_coverage_bigwig"
+      ]
+    },
+    {
+      "page": "bam_read",
+      "title": "Fast BAM reading with Bioconductor-compatible arguments",
+      "topics": [
+        "bam_read"
+      ]
+    },
+    {
+      "page": "decode_compact_qual",
+      "title": "Decode compact BamScaleR quality output",
+      "topics": [
+        "decode_compact_qual"
+      ]
+    },
+    {
+      "page": "decode_compact_seq",
+      "title": "Decode compact BamScaleR sequence output",
+      "topics": [
+        "decode_compact_seq"
+      ]
+    },
+    {
+      "page": "decode_seqqual_compact",
+      "title": "Decode compact 'seq' and 'qual' columns in BamScaleR output",
+      "topics": [
+        "decode_seqqual_compact"
+      ]
+    },
+    {
+      "page": "fragment_sizes",
+      "title": "Fragment-size distribution, aggregated in C++",
+      "topics": [
+        "fragment_sizes"
+      ]
+    },
+    {
+      "page": "mapq_dist",
+      "title": "Mapping-quality (MAPQ) distribution, aggregated in C++",
+      "topics": [
+        "mapq_dist"
+      ]
+    }
+  ],
+  "_pkglogo": "https://github.com/bioc/BamScaleR/raw/HEAD/man/figures/logo.png",
+  "_readme": "https://github.com/bioc/BamScaleR/raw/HEAD/README.md",
+  "_rundeps": [
+    "askpass",
+    "BH",
+    "BiocGenerics",
+    "BiocParallel",
+    "Biostrings",
+    "bitops",
+    "cigarillo",
+    "codetools",
+    "cpp11",
+    "crayon",
+    "curl",
+    "formatR",
+    "futile.logger",
+    "futile.options",
+    "generics",
+    "GenomeInfoDb",
+    "GenomicAlignments",
+    "GenomicRanges",
+    "httr",
+    "IRanges",
+    "jsonlite",
+    "lambda.r",
+    "mime",
+    "ompBAM",
+    "openssl",
+    "R6",
+    "Rcpp",
+    "Rhtslib",
+    "Rsamtools",
+    "S4Vectors",
+    "Seqinfo",
+    "snow",
+    "sys",
+    "UCSC.utils",
+    "XVector"
+  ],
+  "_sysdeps": [
+    {
+      "shlib": "libz",
+      "package": "zlib1g",
+      "headers": "zlib1g-dev",
+      "source": "zlib",
+      "version": "1:1.3.dfsg+really1.3.1-1ubuntu3.2",
+      "name": "zlib",
+      "homepage": "http://zlib.net/",
+      "description": "compression library - runtime"
+    },
+    {
+      "shlib": "libstdc++",
+      "package": "libstdc++6",
+      "source": "gcc",
+      "version": "16-20260322-1ubuntu1.1",
+      "name": "c++",
+      "homepage": "http://gcc.gnu.org/",
+      "description": "GNU Standard C++ Library v3"
+    },
+    {
+      "shlib": "libgomp",
+      "package": "libgomp1",
+      "source": "gcc",
+      "version": "16-20260322-1ubuntu1.1",
+      "name": "openmp",
+      "homepage": "http://gcc.gnu.org/",
+      "description": "GCC OpenMP (GOMP) support library"
+    }
+  ],
+  "_vignettes": [
+    {
+      "source": "benchmark-results.Rmd",
+      "filename": "benchmark-results.html",
+      "title": "Benchmarking BamScaleR: reader throughput and end-to-end workflow impact",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Overview",
+        "Read throughput on a single large BAM",
+        "End-to-end impact tracks the read fraction",
+        "A note on cores and fairness",
+        "Beyond reading: in-reader aggregation",
+        "Output is identical to the standard tools",
+        "Try it",
+        "Data provenance",
+        "Reproducing the full benchmarks",
+        "Session information"
+      ],
+      "created": "2026-04-20 06:18:30",
+      "modified": "2026-11-23 21:39:22",
+      "commits": 6
+    },
+    {
+      "source": "BamScaleR-intro.Rmd",
+      "filename": "BamScaleR-intro.html",
+      "title": "Getting started with BamScaleR",
+      "author": "Chirag Parsania",
+      "engine": "knitr::rmarkdown",
+      "headings": [
+        "Introduction",
+        "Installation",
+        "Multithreading and OpenMP",
+        "Basic usage",
+        "Metadata-oriented BAM access",
+        "Filtering with ScanBamParam",
+        "Alignment-object output",
+        "Sequence and quality extraction",
+        "Fast count summaries",
+        "Summaries computed inside the reader",
+        "Fragment-size distribution: fragment_sizes()",
+        "Mapping-quality distribution: mapq_dist()",
+        "Per-base coverage: bam_coverage()",
+        "Coverage straight to a bigWig file: bam_coverage_bigwig()",
+        "Several files at once",
+        "Relationship to existing Bioconductor tools",
+        "BamScaleR and ompBAM",
+        "Session information"
+      ],
+      "created": "2026-10-06 05:09:21",
+      "modified": "2026-11-23 21:39:22",
+      "commits": 2
+    }
+  ],
+  "_score": 5.146128035678238,
+  "_indexed": true,
+  "_nocasepkg": "bamscaler",
+  "_universes": [
+    "bioc",
+    "cparsania"
+  ],
+  "_previous": "0.99.6",
+  "_binaries": [
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:37.000Z",
+      "distro": "resolute",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/0e20fbe224f9c1544d9b2b4795a5078d1b64767901f0c1d11c64d20dba392892",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.7.0",
+      "os": "linux",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:53:27.000Z",
+      "distro": "resolute",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/c3c337e52ae8db3e92ca61a8b9121c3eabf43ebc81659c037d0bf56eaa0ac02d",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:52:38.000Z",
+      "distro": "resolute",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/b028ab173ff6cd2c5649d84372d294815aa78f4f4b5356f5ae5ac3778b6fb36c",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "linux",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:52:40.000Z",
+      "distro": "resolute",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/5beaba26e39710ebcbe0180fad6d138292d3626a88ff31e7ccdcb745d583e9b3",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:59:22.000Z",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/f46d73a3e7f72a08d9fd970c9b8be170853e97885e5e95d7a8acc06a345a0c7b",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.5.3",
+      "os": "mac",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:59:06.000Z",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/d7478ad71d18e87583db245ec45f091e6bc6ef31314e90f4eec6e1037c705bc7",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "0.99.7",
+      "date": "2026-12-23T16:00:01.000Z",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/f80e73d754379bc94abd915c9ac710502fd60e7f09b67161f53cb9effc55755d",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "mac",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:58:45.000Z",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/2a188340e5ca0dc5c9e842fe701addf184e8ef2a8a68053821a7200fd4f1f4ec",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.0",
+      "os": "wasm",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:54.000Z",
+      "arch": "emscripten",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/bba52a24732c83e41eadfcc48f188a3c2c23194cacf887084ff856ef7ff5cc85",
+      "status": "success",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:51.000Z",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/93ba1dbc36e9e0ea4f5e33aeda8659a67760da50bfbc15bc3b7ddec05653f17b",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.7.0",
+      "os": "win",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:50:59.000Z",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/f66bda6689560e0cc566d8e8e75b91ab19b9d1d11f7c355ffeefaf54306c5e00",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.5.3",
+      "os": "win",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:13.000Z",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/9659eccdd95379395bae558dc9101bc03bfb79e38cbdf5e107f887780f96bff5",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:42.000Z",
+      "arch": "aarch64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/ce9e0dd4f3d07e3f514f3ca47a850c905804dde36c20a4f514c1c0c27ad1ab47",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    },
+    {
+      "r": "4.6.2",
+      "os": "win",
+      "version": "0.99.7",
+      "date": "2026-12-23T15:51:02.000Z",
+      "arch": "x86_64",
+      "commit": "42ff22e33243169b09d68555f11d22326cb0c1a4",
+      "fileid": "https://r2.ropensci.org/9e9e00c177852d934ede70b1a4a8d7a45dcf37f38624b08f89f63330b18dd53c",
+      "status": "success",
+      "check": "OK",
+      "buildurl": "https://github.com/r-universe/bioc/actions/runs/51372230052"
+    }
+  ]
+}
